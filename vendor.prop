@@ -12,3 +12,9 @@ ro.bluetooth.a2dp_offload.supported=true
 
 # Stock subsystem recovery policy.
 persist.vendor.ssr.restart_level=ALL_ENABLE
+
+# The source sound-trigger HAL retries while the ADSP sound card is probing.
+vendor.audio.snd_card.open.retries=50
+
+# CamX/CHI use Qualcomm's vendor-enhanced framework detection.
+ro.vendor.qti.va_aosp.support=1
