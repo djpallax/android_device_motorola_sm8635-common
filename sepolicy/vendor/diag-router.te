@@ -1,1 +1,4 @@
-hwbinder_use(vendor_diag-router)
+# Qualcomm supplies this domain on debug variants.
+userdebug_or_eng(`
+    hwbinder_use(vendor_diag-router)
+')
