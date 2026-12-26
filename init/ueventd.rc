@@ -49,3 +49,8 @@ subsystem mem_buf_vm
 
 # ST54L eSE GPIO used by the stock system-owned secure element service.
 /dev/st54spi_gpio 0660 system system
+
+# UFS RPMB BSG node and GPT listener LUN4 (stock ueventd.rc). qseecomd drops to
+# system before the rpmb/gpt listeners open them; without these it gets EACCES.
+/dev/0:0:0:49476          0600   system     system
+/dev/0:0:0:4              0600   system     root

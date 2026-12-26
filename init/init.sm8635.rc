@@ -69,6 +69,12 @@ on early-init
     chmod 0620 /dev/kmsg
 
 # Mount persist and firmware before the late userdata mount.
+on init
+    # Stock init.target.rc links the boot storage controller. qseecomd (rpmb/ssd
+    # listeners) needs /dev/block/bootdevice/by-name/ssd or it exits with 255.
+    wait /dev/block/platform/soc/1d84000.ufshc
+    symlink /dev/block/platform/soc/1d84000.ufshc /dev/block/bootdevice
+
 on fs
     mount_all /vendor/etc/fstab.qcom --early
 
@@ -169,7 +175,7 @@ on post-fs
     wait /dev/smcinvoke
     wait /dev/dma_heap/qcom,qseecom
     wait /dev/dma_heap/qcom,qseecom-ta
-    exec u:r:vendor_modprobe:s0 -- /vendor/bin/sh /vendor/etc/qseecom-start.sh
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/qseecom-start.sh
 
 service gki.modprobe /vendor/bin/system_dlkm_modprobe.sh
     class main
