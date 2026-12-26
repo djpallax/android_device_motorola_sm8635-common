@@ -1,14 +1,18 @@
 adsp_sleepmon.ko
 altmode-glink.ko
 arm_smmu.ko
+at803x.ko
 bam_dma.ko
 bcl_pmic5.ko
 bcl_soc.ko
+bhs-irq-controller.ko
 boot_stats.ko
 bwmon.ko
+bwprof.ko
 c1dcvs_scmi_v2.ko
 camcc-cliffs.ko
 camcc-pineapple.ko
+camcc-volcano.ko
 cdsprm.ko
 cfg80211.ko
 charger-ulog-glink.ko
@@ -37,6 +41,7 @@ cpu_voltage_cooling.ko
 cpucp_log.ko
 cpufreq_stats_scmi_v2.ko
 cqhci.ko
+crc-itu-t.ko
 crm.ko
 crypto-qti.ko
 dcc_v2.ko
@@ -46,7 +51,9 @@ debug-regulator.ko
 debug_symbol.ko
 debugcc-cliffs.ko
 debugcc-pineapple.ko
+debugcc-volcano.ko
 dispcc-pineapple.ko
+dispcc-volcano.ko
 dmesg_dumper.ko
 drm_display_helper.ko
 drm_dp_aux_bus.ko
@@ -54,6 +61,7 @@ dwc3-msm.ko
 dynpf_scmi.ko
 eud.ko
 f_fs_ipc_log.ko
+fsa4480-i2c.ko
 gcc-cliffs.ko
 gcc-pineapple.ko
 gcc-volcano.ko
@@ -140,6 +148,7 @@ phy-generic.ko
 phy-msm-snps-eusb2.ko
 phy-msm-ssusb-qmp.ko
 phy-qcom-emu.ko
+phy-qcom-ufs-qmp-v4-crow.ko
 phy-qcom-ufs-qmp-v4-pineapple.ko
 phy-qcom-ufs-qmp-v4.ko
 phy-qcom-ufs-qrbtc-sdm845.ko
@@ -172,6 +181,7 @@ qcom-scm.ko
 qcom-spmi-adc5-gen3.ko
 qcom-spmi-pmic.ko
 qcom-spmi-temp-alarm.ko
+qcom-spmi-wled.ko
 qcom-vadc-common.ko
 qcom_aoss.ko
 qcom_cpu_vendor_hooks.ko
@@ -191,6 +201,7 @@ qcom_logbuf_boot_log.ko
 qcom_logbuf_vendor_hooks.ko
 qcom_lpm.ko
 qcom_pil_info.ko
+qcom_pm8008-regulator.ko
 qcom_q6v5.ko
 qcom_q6v5_pas.ko
 qcom_ramdump.ko
@@ -211,6 +222,7 @@ qnoc-pineapple.ko
 qnoc-qos.ko
 qnoc-volcano.ko
 qpnp-amoled-regulator.ko
+qpnp-lcdb-regulator.ko
 qrtr-gunyah.ko
 qrtr-mhi.ko
 qrtr-smd.ko
@@ -228,6 +240,7 @@ qti_cpufreq_cdev.ko
 qti_devfreq_cdev.ko
 qti_qmi_cdev.ko
 qti_qmi_sensor_v2.ko
+qti_thermal_vendor_hooks.ko
 qti_userspace_cdev.ko
 rdbg.ko
 reboot-mode.ko
@@ -280,4 +293,3 @@ usb_f_qdss.ko
 videocc-pineapple.ko
 videocc-volcano.ko
 wcd_usbss_i2c.ko
-zsmalloc.ko

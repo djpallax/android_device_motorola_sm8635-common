@@ -1,4 +1,4 @@
-# Qualcomm vendor module soft dependencies from the CTWO kernel policy.
+# Stock soft dependencies, expressed in the format used by this device tree.
 options q6_notifier_dlkm softdep pre: qcom_q6v5_pas
 options c1dcvs_scmi_v2 softdep pre: qcom_scmi_client
 options msm_video softdep pre: subsys-pil-tz msm-mmrm
@@ -17,5 +17,3 @@ options ipam softdep pre: subsys-pil-tz
 options ipam softdep pre: qcom-arm-smmu-mod
 options leds_qti_tri_led softdep pre: pwm-qti-lpg
 options memlat softdep pre: qcom_scmi_client
-options i2c_msm_geni softdep pre: i2c-dev
-options machine_dlkm softdep pre: btfmcodec
