@@ -159,3 +159,8 @@ TARGET_SYSTEM_EXT_PROP += device/motorola/sm8635-common/system_ext.prop
 
 # Generated proprietary board configuration
 include vendor/motorola/sm8635-common/BoardConfigVendor.mk
+
+# Keep the commas in the sysfs path when passing it to Soong.
+SOONG_CONFIG_NAMESPACES += lineage_powershare
+SOONG_CONFIG_lineage_powershare += powershare_path
+SOONG_CONFIG_lineage_powershare_powershare_path := /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/tx_mode

@@ -170,3 +170,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     vndservice \
     vndservicemanager
+
+# Reverse wireless charging through the OSS charger driver.
+PRODUCT_PACKAGES += vendor.lineage.powershare-service.default
