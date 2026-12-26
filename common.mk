@@ -93,7 +93,7 @@ $(call soong_config_set,qtidisplay,gralloc4,true)
 $(call soong_config_set,qtidisplay,default,true)
 
 PRODUCT_COPY_FILES += \
-    device/motorola/sm8635-common/init/qseecom-start.sh:$(TARGET_COPY_OUT_VENDOR)/etc/qseecom-start.sh
+    device/motorola/sm8635-common/init/qseecom-start.sh:$(TARGET_COPY_OUT_VENDOR)/bin/qseecom-start.sh
 
 # Common source namespaces; provider-specific namespaces are added with their HALs.
 PRODUCT_SOONG_NAMESPACES += \

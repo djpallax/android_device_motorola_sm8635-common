@@ -1,20 +1,64 @@
 #!/vendor/bin/sh
 # SPDX-License-Identifier: Apache-2.0
 
+log_error() {
+    echo "qseecom-start: $*" > /dev/kmsg
+}
+
+start_service() {
+    if ! setprop ctl.start "$1"; then
+        log_error "Failed to start $1"
+        return 1
+    fi
+}
+
+start_clients() {
+    start_service vendor.qseecom-service &&
+        start_service vendor.keymint-qti || return 1
+
+    # Retain the stock backend selection; never start an SPU replacement.
+    if [ "$(getprop vendor.gatekeeper.is_security_level_spu)" = 0 ]; then
+        start_service vendor.gatekeeper_default
+    fi
+}
+
+listeners_ready() {
+    [ "$(getprop vendor.sys.listeners.registered)" = true ]
+}
+
+if [ "$1" = --start-deferred-clients ]; then
+    # Recheck both properties when init executes the queued action.
+    if [ "$(getprop vendor.qseecom.start_deferred)" = 1 ] && listeners_ready; then
+        start_clients || exit 1
+        setprop vendor.qseecom.start_deferred 0
+        exit $?
+    fi
+    exit 0
+fi
+
 # Init continues past a failed wait. Verify the kernel character devices
-# before asking init to start either QSEECom service.
+# before asking init to start qseecomd.
 for node in /dev/smcinvoke /dev/dma_heap/qcom,qseecom /dev/dma_heap/qcom,qseecom-ta; do
     if [ ! -c "$node" ]; then
-        /vendor/bin/log -t qseecom-start -p e "Missing kernel interface: $node"
+        log_error "Missing kernel interface: $node"
         exit 1
     fi
 done
 
-setprop ctl.start vendor.qseecomd &&
-    setprop ctl.start vendor.qseecom-service &&
-    setprop ctl.start vendor.keymint-qti || exit 1
+start_service vendor.qseecomd || exit 1
 
-# Retain the stock backend selection; never start an SPU replacement.
-if [ "$(getprop vendor.gatekeeper.is_security_level_spu)" = 0 ]; then
-    setprop ctl.start vendor.gatekeeper_default
-fi
+# Give the stock listeners up to five seconds before starting TEE clients.
+attempts=0
+until listeners_ready; do
+    if [ "$attempts" -ge 50 ]; then
+        log_error "Timed out waiting for vendor.sys.listeners.registered=true"
+        if ! setprop vendor.qseecom.start_deferred 1; then
+            log_error "Failed to defer QSEECom client startup"
+        fi
+        exit 1
+    fi
+    sleep 0.1
+    attempts=$((attempts + 1))
+done
+
+start_clients
