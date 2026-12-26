@@ -5,9 +5,26 @@ on post-fs-data
     write /data/vendor/radio/cutbackOpt disabled
     chmod 0644 /data/vendor/radio/cutbackOpt
     chown radio /data/vendor/radio/cutbackOpt
+    # Like the stock init.qcom.rc. Without the prebuilt database qcrild builds an empty MODULES
+    # table and never loads libqcrilDataModule (no IRadioData).
+    copy /vendor/etc/qcril_database/qcrilNr.db /data/vendor/radio/qcrilNr_prebuilt.db
+    chown radio radio /data/vendor/radio/qcrilNr_prebuilt.db
+    chmod 0660 /data/vendor/radio/qcrilNr_prebuilt.db
+    write /data/vendor/radio/prebuilt_db_support 1
+    chown radio radio /data/vendor/radio/prebuilt_db_support
+    chmod 0400 /data/vendor/radio/prebuilt_db_support
+    write /data/vendor/radio/db_check_done 0
+    chown radio radio /data/vendor/radio/db_check_done
+    chmod 0660 /data/vendor/radio/db_check_done
+    write /data/vendor/radio/copy_complete 0
+    chown radio radio /data/vendor/radio/copy_complete
+    chmod 0660 /data/vendor/radio/copy_complete
 
 on early-boot
     mkdir /dev/socket/qcrild 0750 radio radio
+    # QtiBus aborts qcrilNrd when qmux_radio/ril_ipc is missing (stock: init.qcom.rc).
+    mkdir /dev/socket/qmux_radio 0770 radio radio
+    chmod 2770 /dev/socket/qmux_radio
 
 on boot && property:ro.baseband=msm
     start vendor.qcril-mbn

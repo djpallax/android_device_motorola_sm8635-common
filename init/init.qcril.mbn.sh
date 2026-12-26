@@ -11,7 +11,10 @@ dest=/data/vendor/modem_config
 pending="$dest/.qcril-mbn-pending"
 
 if [ ! -s "$version" ] || [ ! -d "$configs/mcfg_hw" ] || [ ! -d "$configs/mcfg_sw" ]; then
-    exit 1
+    # The modem partition on this device ships no mcfg or verinfo. The stock init.qcom.sh marks the
+    # copy as completed anyway, and qcrild waits for that before starting.
+    setprop ro.vendor.ril.mbn_copy_completed 1
+    exit 0
 fi
 
 if [ ! -d "$dest/mcfg_hw" ] || [ ! -d "$dest/mcfg_sw" ] ||
