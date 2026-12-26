@@ -722,6 +722,7 @@ vendor/lib64/libipebpsstriping480.so
 vendor/lib64/libisphwsetting.so
 vendor/lib64/libjpege.so
 vendor/lib64/libmot_afd.so
+vendor/lib64/libgui_vendor.so:vendor/lib64/libgui_ctwo.so
 vendor/lib64/libmot_chi_desktop_helper.so
 vendor/lib64/libmot_engine_settings.so
 vendor/lib64/libmotcameramodulemonitor.so
@@ -904,6 +905,23 @@ vendor/lib64/libtestutils.so
 vendor/lib64/libtinyxml2_1.so
 vendor/lib64/libvmfilexfer.so
 
+# Display config and runtime-loaded libraries from 42-20-3. Without
+# snapdragon_color_libs_config.xml the composer crashes in StcManager::Init.
+vendor/etc/snapdragon_color_libs_config.xml
+vendor/etc/display/DPU1010.xml
+vendor/etc/display/DPU10__.xml
+vendor/etc/display/DPU870.xml
+vendor/etc/display/DPU9__.xml
+vendor/etc/display/FOSSConfig.xml
+vendor/etc/display/advanced_sf_offsets.xml
+vendor/etc/display/default-log-mask.cfg
+vendor/etc/display/qdcm_calib_data_mipi_mot_video_dummy_qhd.json
+vendor/etc/display/thermallevel_to_fps.xml
+vendor/lib64/libdpps.so
+vendor/lib64/libqrtrclient.so
+vendor/lib64/libdisp-aba.so
+vendor/lib64/android.frameworks.sensorservice@1.0.so
+
 # Motorola panel interface
 vendor/bin/hw/com.motorola.hardware.display.panel-service
 vendor/etc/init/com.motorola.hardware.display.panel-service.rc
@@ -973,3 +991,6 @@ vendor/lib64/c2.dolby.store.so
 vendor/lib64/libdolbydecoderprocessor.so
 vendor/lib64/libdolbyeglcore.so
 vendor/lib64/libdolbyottcameracontrol.so
+
+# DSP boot node writer used by init.sm8635.rc
+vendor/bin/init.qti.write.sh

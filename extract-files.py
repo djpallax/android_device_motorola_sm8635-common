@@ -10,6 +10,8 @@ from pathlib import Path
 from extract_utils.fixups_blob import blob_fixup
 from extract_utils.fixups_lib import lib_fixups
 from extract_utils.main import ExtractUtils, ExtractUtilsModule
+from extract_utils.tools import patchelf_version_path_map
+from extract_utils.utils import run_cmd
 
 namespace_imports = [
     'device/motorola/sm8635-common',
@@ -28,6 +30,74 @@ def stock_vendor_lib(lib: str, partition: str, *args, **kwargs):
 
 def ims_system_ext_lib(lib: str, partition: str):
     return f'{lib}_system_ext' if partition == 'system_ext' else None
+
+
+def binder_trace_map(tmp_dir):
+    # OS_android.cpp forwards the old binder calls to these public functions.
+    symbols = Path(tmp_dir) / 'trace.map'
+    symbols.write_text(
+        '_ZN7android6binder12atrace_beginEmPKc _ZN7android6binder2os11trace_beginEmPKc\n'
+        '_ZN7android6binder10atrace_endEm _ZN7android6binder2os9trace_endEm\n'
+    )
+    return str(symbols)
+
+
+def fix_ctwo_cne(_ctx, _file, file_path, *, tmp_dir, **_kwargs):
+    path = Path(file_path)
+    before = 'dca072927b0c3991eb994b669c994f1af1a2d729c437f5a1b85199240364356a'
+    after = 'e6b795728001dc332e78f8defa6a325c4b6eb6ba2d484a9c5078bd709982368f'
+    digest = sha256(path.read_bytes()).hexdigest()
+    if digest == after:
+        return
+    if digest != before:
+        raise ValueError('Unexpected libcne.so, check its ABI first')
+    run_cmd([
+        patchelf_version_path_map['0_18'], '--page-size', '4096',
+        '--rename-dynamic-symbols', binder_trace_map(tmp_dir), str(path),
+    ])
+    if sha256(path.read_bytes()).hexdigest() != after:
+        raise ValueError('Unexpected output from ctwo CNE fixup')
+
+
+def fix_ctwo_dpm(_ctx, _file, file_path, *, tmp_dir, **_kwargs):
+    path = Path(file_path)
+    before = '95d2cf4403a667b89bc68c9d505460644920c32d9d8fac868d9de7e13b10741b'
+    after = '80e6a73302b420efd6f17b03d9aacc641b4f938119601d4056846852f894c356'
+    digest = sha256(path.read_bytes()).hexdigest()
+    if digest == after:
+        return
+    if digest != before:
+        raise ValueError('Unexpected vendor.libdpmframework.so, check its ABI first')
+    # Lineage's HIDL compatibility library provides the legacy Parcel::setData.
+    run_cmd([
+        patchelf_version_path_map['0_18'], '--page-size', '4096',
+        '--rename-dynamic-symbols', binder_trace_map(tmp_dir),
+        '--add-needed', 'libhidlbase_shim.so', str(path),
+    ])
+    if sha256(path.read_bytes()).hexdigest() != after:
+        raise ValueError('Unexpected output from ctwo DPM fixup')
+
+
+def fix_ctwo_gui(_ctx, _file, file_path, *, tmp_dir, **_kwargs):
+    # The camera helper allocates Android 14 BufferItems. The current
+    # libgui_vendor uses a different size and different method signatures.
+    path = Path(file_path)
+    before = '98e2ea3121724115c6a0f3b26242f4ce34236c5882567418e9c0aa787bfb995d'
+    after = '72525919859eb051c47ca6415343f152914a26940db466d39bcd47de272cc896'
+    digest = sha256(path.read_bytes()).hexdigest()
+    if digest == after:
+        return
+    if digest != before:
+        raise ValueError('Unexpected ctwo libgui_vendor.so, check its ABI first')
+
+    run_cmd([
+        patchelf_version_path_map['0_18'], '--page-size', '4096',
+        '--rename-dynamic-symbols', binder_trace_map(tmp_dir), '--set-soname', 'libgui_ctwo.so',
+        '--replace-needed', 'android.hardware.graphics.common-V4-ndk.so',
+        'android.hardware.graphics.common-V7-ndk.so', str(path),
+    ])
+    if sha256(path.read_bytes()).hexdigest() != after:
+        raise ValueError('Unexpected output from ctwo GUI fixup')
 
 
 def fix_component_store_allocation(
@@ -92,6 +162,11 @@ module = ExtractUtilsModule(
         ): stock_vendor_lib,
     },
     blob_fixups={
+        'vendor/lib64/libcne.so': blob_fixup().call(fix_ctwo_cne),
+        'vendor/lib64/vendor.libdpmframework.so': blob_fixup().call(fix_ctwo_dpm),
+        'vendor/lib64/libgui_ctwo.so': blob_fixup().call(fix_ctwo_gui),
+        'vendor/lib64/libmot_chi_desktop_helper.so': blob_fixup()
+            .replace_needed('libgui_vendor.so', 'libgui_ctwo.so'),
         # Gatekeeper uses the same verified kernel interfaces as KeyMint.
         'vendor/etc/init/android.hardware.gatekeeper-service-qti.rc': blob_fixup()
             .regex_replace(
