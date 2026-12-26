@@ -8,6 +8,7 @@ on post-fs-data
 
 on early-boot
     mkdir /dev/socket/qcrild 0750 radio radio
+    mkdir /dev/socket/qmux_radio 2770 radio radio
 
 on boot && property:ro.baseband=msm
     start vendor.qcril-mbn
