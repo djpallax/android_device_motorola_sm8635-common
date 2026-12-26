@@ -159,3 +159,9 @@ TARGET_SYSTEM_EXT_PROP += device/motorola/sm8635-common/system_ext.prop
 
 # Generated proprietary board configuration
 include vendor/motorola/sm8635-common/BoardConfigVendor.mk
+
+# PowerShare (reverse wireless charging) for the vendor.lineage.powershare HAL.
+# The path contains commas, so the SOONG_CONFIG variable is set directly instead of soong_config_set.
+SOONG_CONFIG_NAMESPACES += lineage_powershare
+SOONG_CONFIG_lineage_powershare += powershare_path
+SOONG_CONFIG_lineage_powershare_powershare_path := /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/tx_mode

@@ -32,11 +32,7 @@ service vendor.cnss_diag /vendor/bin/cnss_diag -q -f -t HELIUM
 on property:init.svc.vendor.cnss_diag=running
     restorecon_recursive /data/vendor/wifi/wlan_logs
 
-# Start the Wi-Fi RTT daemon with the arguments and groups used by stock.
-service vendor.lowi-server /vendor/bin/lowi-server
-    class late_start
-    user gps
-    group gps wifi inet vendor_qti_diag
+# lowi-server is started by loc_launcher according to izat.conf, as on stock.
 
 on property:sys.shutdown.requested=*
     write /sys/kernel/shutdown_wlan/shutdown 1

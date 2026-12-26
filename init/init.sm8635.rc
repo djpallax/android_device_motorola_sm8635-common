@@ -61,6 +61,9 @@
 
 # Shared Qualcomm initialization; provider services own their lifecycle.
 on early-init
+    # Like the stock init.mmi.rc. The QTI (RichTap) vibrator HAL calls stoul() on ro.vendor.hw.hwrev
+    # and aborts when it is empty; without that HAL boot never completes (VibratorManagerService waits).
+    setprop ro.vendor.hw.hwrev ${ro.boot.hwrev}
     symlink /vendor/firmware_mnt /firmware
     symlink /vendor/bt_firmware /bt_firmware
     symlink /vendor/dsp /dsp
@@ -83,6 +86,8 @@ on late-fs
 
 on post-fs-data
     mkdir /data/vendor/tombstones 0771 system system
+    # Like the stock init.target.rc. Without it cnss never loads the WLAN firmware and wlan0 is missing.
+    write /sys/kernel/cnss/fs_ready 1
     mkdir /data/vendor/tombstones/rfs 0771 system system
     mkdir /data/vendor/pddump 0770 vendor_rfs vendor_rfs
     mkdir /data/vendor/misc 01771 system system
@@ -105,6 +110,11 @@ on early-boot
     chown media audio /sys/kernel/aud_dev/state
     start vendor.pd_mapper
     start vendor.diag-router
+    # Boot ADSP, CDSP and CVP like the stock init.qti.kernel.rc (without ADSP there is no sound
+    # card and the audio HAL hangs).
+    exec_background u:r:vendor_qti_init_shell_bg:s0 -- /vendor/bin/init.qti.write.sh /sys/kernel/boot_adsp/boot 1
+    exec_background u:r:vendor_qti_init_shell_bg:s0 -- /vendor/bin/init.qti.write.sh /sys/kernel/boot_cdsp/boot 1
+    exec_background u:r:vendor_qti_init_shell_bg:s0 -- /vendor/bin/init.qti.write.sh /sys/devices/virtual/cvp/cvp/boot 1
 
 # The stock camera provider writes its PID to this cpuset.
     mkdir /dev/cpuset/camera-daemon
@@ -192,3 +202,49 @@ service vendor.modprobe /vendor/bin/vendor_modprobe.sh
     disabled
     oneshot
     seclabel u:r:vendor_modprobe:s0
+
+on boot
+    # Like the stock init.qcom.rc. The QTI composer writes the brightness to this node as system;
+    # without this it fails with "Permission denied" and neither manual nor auto brightness work.
+    chown system system /sys/class/backlight/panel0-backlight/brightness
+    chown system system /sys/class/backlight/panel0-backlight/max_brightness
+    chown system system /sys/class/backlight/panel1-backlight/brightness
+    chown system system /sys/class/backlight/panel1-backlight/max_brightness
+
+# Wake the touchscreen once boot completes (otherwise it only responds after a lock/unlock cycle).
+service vendor.ctwo-touch /vendor/bin/init.ctwo.touch.sh
+    class core
+    user root
+    group root
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start vendor.ctwo-touch
+
+# Post-boot kernel tuning like the stock init.qti.kernel.rc (stock init.kernel.post_boot*.sh).
+# Among other things it sets /sys/power/mem_sleep to s2idle and enables the low power states
+# (qcom_lpm sleep_disabled=N). With "deep" the a80000 I2C bus (SAR, usbss, camera LDOs, USB
+# redriver) does not come back from suspend.
+service vendor.kernel-post-boot /vendor/bin/init.kernel.post_boot.sh
+    class core
+    user root
+    group root system wakelock graphics
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start vendor.kernel-post-boot
+
+# PowerShare (reverse wireless charging). The vendor.lineage.powershare HAL runs as system and
+# writes tx_mode; like the stock init.mmi.wls.sh the node becomes system:system 0660 (otherwise
+# the tile cannot turn on). The node appears once the ADSP is up, after "on boot", so it is
+# adjusted when boot completes.
+on property:sys.boot_completed=1
+    chown system system /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/tx_mode
+    chmod 0660 /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/tx_mode
+
+# EdgeTouch (uid system) adjusts the touchscreen edge rejection strip.
+on property:sys.boot_completed=1
+    chown system system /sys/class/touchscreen/primary/edge_reject
+    chmod 0664 /sys/class/touchscreen/primary/edge_reject

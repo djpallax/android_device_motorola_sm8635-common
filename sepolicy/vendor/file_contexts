@@ -4,3 +4,4 @@
 /vendor/bin/hw/dolbycodec2    u:object_r:mediacodec_exec:s0
 /vendor/bin/init\.qcril\.mbn\.sh u:object_r:vendor_qti_init_shell_exec:s0
 /vendor/bin/qseecom-start\.sh    u:object_r:vendor_modinstall-sh_exec:s0
+/vendor/bin/init\.ctwo\.touch\.sh    u:object_r:vendor_init_touch_exec:s0
