@@ -88,9 +88,9 @@ PRODUCT_PACKAGES += \
     update_verifier
 
 # Qualcomm display sources use DRM and the gralloc 4 mapper.
-$(call soong_config_set_bool,qtidisplay,drmpp,true)
-$(call soong_config_set_bool,qtidisplay,gralloc4,true)
-$(call soong_config_set_bool,qtidisplay,default,true)
+$(call soong_config_set,qtidisplay,drmpp,true)
+$(call soong_config_set,qtidisplay,gralloc4,true)
+$(call soong_config_set,qtidisplay,default,true)
 
 PRODUCT_COPY_FILES += \
     device/motorola/sm8635-common/init/qseecom-start.sh:$(TARGET_COPY_OUT_VENDOR)/etc/qseecom-start.sh
@@ -162,4 +162,10 @@ $(call inherit-product, vendor/motorola/sm8635-common/sm8635-common-vendor.mk)
 # Complete the inherited MPSS RFS links with stock FSG lookup paths.
 PRODUCT_PACKAGES += \
     sm8635_rfs_msm_mpss_readonly_fsg_symlink \
-    sm8635_rfs_msm_mpss_readonly_vendor_fsg_symlink
+    rfs_msm_mpss_readonly_vendor_fsg_symlink
+
+# Vendor binder context manager. AOSP only adds it for shipping API <= 29, but the
+# QTI display composer, dpmd and cnd need /dev/vndbinder (stock ships it).
+PRODUCT_PACKAGES += \
+    vndservice \
+    vndservicemanager

@@ -42,6 +42,8 @@ TARGET_KERNEL_CONFIG := gki_defconfig vendor/pineapple_GKI.config
 SM8635_KERNEL_PREBUILT_DIR := device/motorola/sm8635-common/kernel-prebuilt
 TARGET_PREBUILT_KERNEL := $(SM8635_KERNEL_PREBUILT_DIR)/Image
 TARGET_FORCE_PREBUILT_KERNEL := true
+# Stock ctwo boot_b is Linux 6.1.157. No kernel source Makefile in a prebuilt checkout.
+TARGET_KERNEL_VERSION := 6.1
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_PREBUILT_DTBIMAGE_DIR := $(SM8635_KERNEL_PREBUILT_DIR)/dtb
 BOARD_PREBUILT_DTBOIMAGE := $(SM8635_KERNEL_PREBUILT_DIR)/dtbo.img
@@ -88,6 +90,15 @@ AB_OTA_PARTITIONS += \
 # Release builds must supply appropriate keys and rollback indexes.
 BOARD_AVB_ENABLE := true
 BOARD_AVB_VBMETA_SYSTEM := system system_ext
+# Soong fsgen consumes these variables before Make applies its default test key.
+# Only for a local userdebug engineering build. Never use this key for releases.
+ifeq ($(TARGET_BUILD_VARIANT),userdebug)
+ifeq ($(strip $(BOARD_AVB_KEY_PATH)),)
+BOARD_AVB_VBMETA_SYSTEM_KEY_PATH ?= external/avb/test/data/testkey_rsa4096.pem
+BOARD_AVB_VBMETA_SYSTEM_ALGORITHM ?= SHA256_RSA4096
+endif
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX ?= $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
+endif
 BOARD_AVB_VBMETA_SYSTEM_KEY_PATH ?= $(BOARD_AVB_KEY_PATH)
 BOARD_AVB_VBMETA_SYSTEM_ALGORITHM ?= $(BOARD_AVB_ALGORITHM)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
@@ -100,7 +111,8 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml \
     hardware/motorola/vintf/device_framework_matrix.xml \
     device/motorola/sm8635-common/vintf/audio_framework_matrix.xml \
-    device/motorola/sm8635-common/vintf/camera_framework_matrix.xml
+    device/motorola/sm8635-common/vintf/camera_framework_matrix.xml \
+    device/motorola/sm8635-common/vintf/display_framework_matrix.xml
 DEVICE_MATRIX_FILE += hardware/qcom-caf/common/compatibility_matrix.xml
 
 # Vendor identities for init and generated passwd/group files.
