@@ -1,3 +1,5 @@
 com.motorola.hardware.display.panel.IDisplayPanel/default u:object_r:hal_moto_panel_aidl_service:s0
 vendor.dolby.dms.IDms/default u:object_r:hal_aidl_dms_service:s0
-vendor.arcsoft.hardware.camera.postproc.IPostProcService/default u:object_r:vendor_hal_arcsoft_camera_postproc_service:s0
+
+# Radar service of the stock audio HAL (as in the stock vendor_service_contexts)
+motorola.hardware.audio.radar2.IAudioRadar/default          u:object_r:hal_audio_service:s0

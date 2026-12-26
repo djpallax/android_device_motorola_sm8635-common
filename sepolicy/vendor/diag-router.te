@@ -1,1 +1,4 @@
-hwbinder_use(vendor_diag-router)
+# Match the Qualcomm diag-router domain in generic/vendor/test.
+userdebug_or_eng(`
+  hwbinder_use(vendor_diag-router)
+')
