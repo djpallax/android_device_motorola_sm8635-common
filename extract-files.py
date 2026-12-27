@@ -24,10 +24,6 @@ namespace_imports = [
 ]
 
 
-def stock_vendor_lib(lib: str, partition: str, *args, **kwargs):
-    return f'{lib}_stock' if partition == 'vendor' else None
-
-
 def ims_system_ext_lib(lib: str, partition: str):
     return f'{lib}_system_ext' if partition == 'system_ext' else None
 
@@ -152,16 +148,53 @@ module = ExtractUtilsModule(
             'vendor.qti.imsrtpservice@3.0',
             'vendor.qti.imsrtpservice@3.1',
         ): ims_system_ext_lib,
-        (
-            'android.hardware.bluetooth.audio-V3-ndk',
-            'libtensorflowlite_c',
-            'vendor.qti.hardware.bluetooth.audio-V2-ndk',
-            'vendor.qti.hardware.bluetooth_audio@2.0',
-            'vendor.qti.hardware.bluetooth_audio@2.1',
-            'libwifi-hal',
-        ): stock_vendor_lib,
     },
     blob_fixups={
+        # Private stock linker names keep source and stock install targets distinct.
+        'vendor/bin/hw/android.hardware.wifi-service_stock': blob_fixup().replace_needed(
+            'libwifi-hal.so', 'libwifi-hal_stock.so',
+        ),
+        (
+            'vendor/lib64/btaudio_offload_if.so',
+            'vendor/lib64/libbluetooth_audio_session_aidl_qti.so',
+        ): blob_fixup().replace_needed(
+            'android.hardware.bluetooth.audio-V3-ndk.so', 'android.hardware.bluetooth.audio-V3-ndk_stock.so',
+        ).replace_needed(
+            'vendor.qti.hardware.bluetooth.audio-V2-ndk.so', 'vendor.qti.hardware.bluetooth.audio-V2-ndk_stock.so',
+        ),
+        (
+            'vendor/lib64/hw/android.hardware.bluetooth.audio-impl-qti.so',
+            'vendor/lib64/hw/audio.bluetooth_qti.default.so',
+            'vendor/lib64/vendor.qti.hardware.bluetooth.audio-V2-ndk_stock.so',
+        ): blob_fixup().replace_needed(
+            'android.hardware.bluetooth.audio-V3-ndk.so', 'android.hardware.bluetooth.audio-V3-ndk_stock.so',
+        ),
+        (
+            'vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so',
+            'vendor/lib64/libbluetooth_audio_session_qti.so',
+            'vendor/lib64/vendor.qti.hardware.bluetooth_audio@2.1_stock.so',
+        ): blob_fixup().replace_needed(
+            'vendor.qti.hardware.bluetooth_audio@2.0.so', 'vendor.qti.hardware.bluetooth_audio@2.0_stock.so',
+        ),
+        (
+            'vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.1-impl.so',
+            'vendor/lib64/libbluetooth_audio_session_qti_2_1.so',
+        ): blob_fixup().replace_needed(
+            'vendor.qti.hardware.bluetooth_audio@2.0.so', 'vendor.qti.hardware.bluetooth_audio@2.0_stock.so',
+        ).replace_needed(
+            'vendor.qti.hardware.bluetooth_audio@2.1.so', 'vendor.qti.hardware.bluetooth_audio@2.1_stock.so',
+        ),
+        (
+            'vendor/lib64/libVoiceSdk.so',
+            'vendor/lib64/libcapiv2uvvendor.so',
+            'vendor/lib64/liblistensoundmodel2vendor.so',
+        ): blob_fixup().replace_needed(
+            'libtensorflowlite_c.so', 'libtensorflowlite_c_stock.so',
+        ),
+        'vendor/etc/init/android.hardware.wifi-service.rc': blob_fixup().regex_replace(
+            r'(?m)^(service vendor\.wifi_hal_legacy /vendor/bin/hw/android\.hardware\.wifi-service)$',
+            r'\g<1>_stock',
+        ),
         'vendor/lib64/libcne.so': blob_fixup().call(fix_ctwo_cne),
         'vendor/lib64/vendor.libdpmframework.so': blob_fixup().call(fix_ctwo_dpm),
         'vendor/lib64/libgui_ctwo.so': blob_fixup().call(fix_ctwo_gui),

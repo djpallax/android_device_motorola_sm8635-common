@@ -452,14 +452,14 @@ vendor/lib64/libqcmaputils.so
 # Kiwi WLAN vendor HAL and CNSS services. Supplicant and Hostapd use source.
 vendor/bin/cnss-daemon
 vendor/bin/cnss_diag
-vendor/bin/hw/android.hardware.wifi-service;MODULE_SUFFIX=_stock
-vendor/etc/init/android.hardware.wifi-service.rc
+vendor/bin/hw/android.hardware.wifi-service:vendor/bin/hw/android.hardware.wifi-service_stock|8096763cfcbc26df2a78d0a45cfc5d23bb2e3ea9|35ae78e9ac7ca1bdcc4e92d1e2ad217898ba5e45
+vendor/etc/init/android.hardware.wifi-service.rc|becc80c5f02fdb017938896578338b5849c75a6a|3a1ad4c33eca887f0f6e3cdced10a2cf8860edae
 vendor/etc/vintf/manifest/android.hardware.wifi-service.xml:vendor/etc/vintf/manifest/ctwo-wifi-service.xml
 vendor/etc/wifi/kiwi_v2/WCNSS_prc_cfg.ini
 vendor/etc/wifi/kiwi_v2/WCNSS_qcom_cfg.ini
 vendor/etc/wifi/p2p_supplicant_overlay.conf
 vendor/etc/wifi/wpa_supplicant_overlay.conf
-vendor/lib64/libwifi-hal.so;MODULE_SUFFIX=_stock
+vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal_stock.so;FIX_SONAME|88b3e3445097cf0f82b5b81a7dd6cd9ae1993c62|96a5a1d37b5a24fd97b001c9fcbc28e8cfd54d63
 
 # Wi-Fi RTT. The stock Wi-Fi HAL loads liblowi_wifihal with dlopen.
 vendor/bin/lowi-server
@@ -472,29 +472,29 @@ vendor/lib64/liblowi_common.so
 vendor/lib64/liblowi_wifihal.so
 
 # Qualcomm Bluetooth audio registrations through bt_audio_pre_init
-vendor/lib64/android.hardware.bluetooth.audio-V3-ndk.so;MODULE_SUFFIX=_stock
-vendor/lib64/btaudio_offload_if.so
-vendor/lib64/hw/android.hardware.bluetooth.audio-impl-qti.so
-vendor/lib64/hw/audio.bluetooth_qti.default.so
-vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so
-vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.1-impl.so
+vendor/lib64/android.hardware.bluetooth.audio-V3-ndk.so:vendor/lib64/android.hardware.bluetooth.audio-V3-ndk_stock.so;FIX_SONAME|eb38e723eb84d2f4b8b607c5e5184beaf7805cb8|8668735a62fcab367fb1d46ac06e7438b7926647
+vendor/lib64/btaudio_offload_if.so|3d60724da10c9c19cc89a9896b2cf45f34e9a2af|33fa467ea6fe9b17a742f6bbbba20f69d39aa28a
+vendor/lib64/hw/android.hardware.bluetooth.audio-impl-qti.so|17af0293214b72ddf0a3439e9254cf02c5f98dba|b168cf11c91708a3729859b018c0c35f10e02688
+vendor/lib64/hw/audio.bluetooth_qti.default.so|39a6ded6207b4c42863de62837699b2fb09c7771|c4b93bd1e602a58634d2feb70a537acdadb8f66c
+vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so|159fc6a534927bfbfe817391bf0c0cef56eeb73c|af6afd1bd771684f58e2bd7603154f2cc558450e
+vendor/lib64/hw/vendor.qti.hardware.bluetooth_audio@2.1-impl.so|ae8fdeecaa2441e842e49019bad7c1501cdf7b73|b5828d3da1edf25bef3cb7c76be5bc1cf78dfdb0
 vendor/lib64/lib_bt_lhdc.so
-vendor/lib64/libbluetooth_audio_session_aidl_qti.so
-vendor/lib64/libbluetooth_audio_session_qti.so
-vendor/lib64/libbluetooth_audio_session_qti_2_1.so
-vendor/lib64/vendor.qti.hardware.bluetooth.audio-V2-ndk.so;MODULE_SUFFIX=_stock
-vendor/lib64/vendor.qti.hardware.bluetooth_audio@2.0.so;MODULE_SUFFIX=_stock
-vendor/lib64/vendor.qti.hardware.bluetooth_audio@2.1.so;MODULE_SUFFIX=_stock
+vendor/lib64/libbluetooth_audio_session_aidl_qti.so|00316c0f3c7520d35463d9c3f0208664b9c14360|44ecbccc6819f862bb24302ea6581b5c4d30a698
+vendor/lib64/libbluetooth_audio_session_qti.so|e28ba3cc2247730bc34236e3e24a5a74cc2e24e0|bbebffa83fa916afc0fbc22bf9ec735951e5a52f
+vendor/lib64/libbluetooth_audio_session_qti_2_1.so|176fed457a914b65f544a3e8680f5a365c25ab93|ef957fcf8575b71e7ec61c0dd431cdb116096e4f
+vendor/lib64/vendor.qti.hardware.bluetooth.audio-V2-ndk.so:vendor/lib64/vendor.qti.hardware.bluetooth.audio-V2-ndk_stock.so;FIX_SONAME|63de4b68d6af8411a952dc388b457ceec3555a3f|eee4ae6ba54de8cf7ae1f17c76c944ae54acfd7e
+vendor/lib64/vendor.qti.hardware.bluetooth_audio@2.0.so:vendor/lib64/vendor.qti.hardware.bluetooth_audio@2.0_stock.so;FIX_SONAME|1cf91feaff2c42f13416ffa8aa66784f04cb7a8a|da20f3398b89cce4d5acfe0f512cdc26dc1e11ed
+vendor/lib64/vendor.qti.hardware.bluetooth_audio@2.1.so:vendor/lib64/vendor.qti.hardware.bluetooth_audio@2.1_stock.so;FIX_SONAME|bedacfb5e10017a5b84107210509150ae532f9a0|f5a10192d91291ad8e2cb366f08ac518304e9dec
 
 # PAL voice model libraries
-vendor/lib64/libVoiceSdk.so
+vendor/lib64/libVoiceSdk.so|4a993f20d8e8ea68da0951524958b276e572a36f|0619c8126947da7132cbb3d175474137ac4705f4
 vendor/lib64/libadm.so
 vendor/lib64/libcapiv2svacnnvendor.so
 vendor/lib64/libcapiv2svarnnvendor.so
 vendor/lib64/libcapiv2udk7vendor.so
-vendor/lib64/libcapiv2uvvendor.so
-vendor/lib64/liblistensoundmodel2vendor.so
-vendor/lib64/libtensorflowlite_c.so;MODULE_SUFFIX=_stock
+vendor/lib64/libcapiv2uvvendor.so|c346ae1948b10c452b00286f138e9f2db516e90c|6079dfeae86aecae7cb9b03f6b0ec0784bee7624
+vendor/lib64/liblistensoundmodel2vendor.so|3beb673f79e19df13be0e5d18b4342886c5b7a8c|76d703ccf6f17c17eabd12e33ac264fa2ea6f677
+vendor/lib64/libtensorflowlite_c.so:vendor/lib64/libtensorflowlite_c_stock.so;FIX_SONAME|374286087a5fd65bd651697968d38dcf57b5e164|47eab323887173639fce2f1e7a0026aac4a55f2c
 vendor/lib64/libvui_dmgr_client.so
 
 # Dolby audio effects and sound management
