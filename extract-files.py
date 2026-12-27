@@ -153,7 +153,6 @@ module = ExtractUtilsModule(
             'vendor.qti.imsrtpservice@3.1',
         ): ims_system_ext_lib,
         (
-            'android.frameworks.sensorservice-V1-ndk',
             'android.hardware.bluetooth.audio-V3-ndk',
             'libtensorflowlite_c',
             'vendor.qti.hardware.bluetooth.audio-V2-ndk',
@@ -166,6 +165,21 @@ module = ExtractUtilsModule(
         'vendor/lib64/libcne.so': blob_fixup().call(fix_ctwo_cne),
         'vendor/lib64/vendor.libdpmframework.so': blob_fixup().call(fix_ctwo_dpm),
         'vendor/lib64/libgui_ctwo.so': blob_fixup().call(fix_ctwo_gui),
+        # The stock bridge has vendor-only APIs and uses the Sensors V2 parcelables.
+        'vendor/lib64/android.frameworks.sensorservice-V1-ndk_stock.so':
+            blob_fixup().fix_soname(),
+        'vendor/lib64/libsensorndkbridge_stock.so': blob_fixup()
+            .fix_soname()
+            .replace_needed(
+                'android.frameworks.sensorservice-V1-ndk.so',
+                'android.frameworks.sensorservice-V1-ndk_stock.so',
+            ),
+        (
+            'vendor/lib64/hw/camera.qcom.so',
+            'vendor/lib64/libmdmcutback.so',
+        ): blob_fixup().replace_needed(
+            'libsensorndkbridge.so', 'libsensorndkbridge_stock.so',
+        ),
         # These stock camera clients bind to Allocator V1 and call its legacy allocate method.
         (
             'vendor/lib64/hw/com.qti.chi.override.so',

@@ -148,7 +148,7 @@ vendor/lib64/libdsutils.so
 vendor/lib64/libidl.so
 vendor/lib64/libjson.so
 vendor/lib64/liblog_vendor.so
-vendor/lib64/libmdmcutback.so
+vendor/lib64/libmdmcutback.so|70abe27c378bf9f4cbc6416e7f7d841b59e995f1|c4c9354a17a920e6de80cfbdc27d2ae5c3aa12fd
 vendor/lib64/libmotext_inf.so
 vendor/lib64/libnicm.so
 vendor/lib64/libnicm_dsi.so
@@ -180,8 +180,8 @@ vendor/lib64/libqsap_sdk.so
 vendor/lib64/libril-db.so
 vendor/lib64/libril-legacy.so
 vendor/lib64/librilqmimiscservices.so
-vendor/lib64/android.frameworks.sensorservice-V1-ndk.so;MODULE_SUFFIX=_stock|0ed47d9695dafb8c864e40a5c7cb57207b0f2ce9
-vendor/lib64/libsensorndkbridge.so
+vendor/lib64/android.frameworks.sensorservice-V1-ndk.so:vendor/lib64/android.frameworks.sensorservice-V1-ndk_stock.so|0ed47d9695dafb8c864e40a5c7cb57207b0f2ce9|1bbaf2cf5065ce384aa0c0dc65681a7182796bce
+vendor/lib64/libsensorndkbridge.so:vendor/lib64/libsensorndkbridge_stock.so|f2a3e529313950f58ea0497ce5c5488d64db15cb|176062fc2488ad6db3ca02a01df490c805324982
 vendor/lib64/libsystem_health_mon.so
 vendor/lib64/libxml.so
 vendor/lib64/qcrilInterfaces.so
@@ -672,7 +672,7 @@ vendor/lib64/com.qualcomm.mcx.nonlinearmapper.so
 vendor/lib64/com.qualcomm.mcx.policy.mfl.so
 vendor/lib64/com.qualcomm.qti.mcx.usecase.extension.so
 vendor/lib64/hw/camera.qcom.sm8650.so
-vendor/lib64/hw/camera.qcom.so
+vendor/lib64/hw/camera.qcom.so|4268e07819c68afd3c3ba9775ead0148cf4850b5|693ad76556fa3d09c5466ba7b484f688379309f9
 vendor/lib64/hw/com.qti.chi.offline.so
 vendor/lib64/hw/com.qti.chi.override.so|94c2dc5c2e69250f10d2b6a1af92e84eb1b4b667|5460f417cf3cf0135608b3af40eb94832545a3c4
 vendor/lib64/libBSTHDRDETECT.so
