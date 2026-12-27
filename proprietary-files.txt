@@ -235,10 +235,7 @@ vendor/lib64/vendor.qti.ims.rcsuceaidlservice-V1-ndk.so
 # Qualcomm telephony clients. The shared qtiphone UID uses the ROM platform key.
 system_ext/priv-app/QtiTelephony/QtiTelephony.apk
 system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk
-system_ext/etc/permissions/extphonelib.xml
 system_ext/etc/permissions/qcrilhook.xml
-system_ext/etc/permissions/qti_telephony_hidl_wrapper.xml
-system_ext/etc/permissions/qti_telephony_utils.xml
 system_ext/framework/extphonelib.jar
 system_ext/framework/qcrilhook.jar
 system_ext/framework/qti-telephony-hidl-wrapper.jar
@@ -253,8 +250,6 @@ product/etc/permissions/RemoteSimlockManager.xml
 product/etc/permissions/UimGba.xml
 product/etc/permissions/UimGbaManager.xml
 product/etc/permissions/UimService.xml
-product/etc/permissions/qti_telephony_hidl_wrapper_prd.xml
-product/etc/permissions/qti_telephony_utils_prd.xml
 product/framework/qti-telephony-hidl-wrapper-prd.jar
 product/framework/qti-telephony-utils-prd.jar
 product/framework/remotesimlockmanagerlibrary.jar
@@ -334,7 +329,6 @@ system_ext/lib64/vendor.qti.imsrtpservice@3.1.so;MODULE_SUFFIX=_system_ext
 system/lib64/vendor.qti.diaghal-V1-ndk.so
 
 # IMS telephony and RCS clients. Keep shared UIDs on the ROM platform key.
-product/etc/permissions/ims_ext_common.xml
 product/framework/ims-ext-common.jar
 system/etc/permissions/moto-ims-ext.xml
 system/etc/permissions/moto-telephony.xml
@@ -441,8 +435,6 @@ vendor/bin/nicmd
 vendor/bin/qmipriod
 vendor/bin/qti
 vendor/bin/shsusrd
-vendor/etc/IPACM_Filter_cfg.xml
-vendor/etc/IPACM_cfg.xml
 vendor/lib64/libnicm_internal.so
 vendor/lib64/libnicm_modemproxy.so
 vendor/lib64/libnicm_netlink.so
@@ -453,7 +445,7 @@ vendor/lib64/libqcmaputils.so
 vendor/bin/cnss-daemon
 vendor/bin/cnss_diag
 vendor/bin/hw/android.hardware.wifi-service:vendor/bin/hw/android.hardware.wifi-service_stock|8096763cfcbc26df2a78d0a45cfc5d23bb2e3ea9|35ae78e9ac7ca1bdcc4e92d1e2ad217898ba5e45
-vendor/etc/init/android.hardware.wifi-service.rc|becc80c5f02fdb017938896578338b5849c75a6a|3a1ad4c33eca887f0f6e3cdced10a2cf8860edae
+vendor/etc/init/android.hardware.wifi-service.rc:vendor/etc/init/android.hardware.wifi-service_stock.rc|becc80c5f02fdb017938896578338b5849c75a6a|3a1ad4c33eca887f0f6e3cdced10a2cf8860edae
 vendor/etc/vintf/manifest/android.hardware.wifi-service.xml:vendor/etc/vintf/manifest/ctwo-wifi-service.xml
 vendor/etc/wifi/kiwi_v2/WCNSS_prc_cfg.ini
 vendor/etc/wifi/kiwi_v2/WCNSS_qcom_cfg.ini

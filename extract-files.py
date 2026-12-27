@@ -191,7 +191,7 @@ module = ExtractUtilsModule(
         ): blob_fixup().replace_needed(
             'libtensorflowlite_c.so', 'libtensorflowlite_c_stock.so',
         ),
-        'vendor/etc/init/android.hardware.wifi-service.rc': blob_fixup().regex_replace(
+        'vendor/etc/init/android.hardware.wifi-service_stock.rc': blob_fixup().regex_replace(
             r'(?m)^(service vendor\.wifi_hal_legacy /vendor/bin/hw/android\.hardware\.wifi-service)$',
             r'\g<1>_stock',
         ),

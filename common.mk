@@ -117,13 +117,23 @@ PRODUCT_COPY_FILES += \
     device/motorola/sm8635-common/configs/permissions/qti-ims-uce-libraries.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/qti-ims-uce-libraries.xml
 
 PRODUCT_PACKAGES += Sm8635ImsTelephonyOverlay Sm8635IwlanFrameworksOverlay
+PRODUCT_PACKAGES += \
+    extphonelib.xml \
+    ims_ext_common.xml \
+    qti_telephony_hidl_wrapper.xml \
+    qti_telephony_hidl_wrapper_prd.xml \
+    qti_telephony_utils.xml \
+    qti_telephony_utils_prd.xml
 PRODUCT_PACKAGES += CneApp.libvndfwk_detect_jni.qti_vendor_symlink
 
 PRODUCT_COPY_FILES += \
     device/motorola/sm8635-common/init/dpm.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dpm.rc
 
 # Qualcomm's SM8650 IPACM supplies the AIDL offload service and its manifest.
-PRODUCT_PACKAGES += ipacm
+PRODUCT_PACKAGES += \
+    ipacm \
+    IPACM_cfg.xml \
+    IPACM_Filter_cfg.xml
 
 PRODUCT_COPY_FILES += \
     device/motorola/sm8635-common/init/init.mobile_data.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.mobile_data.rc
