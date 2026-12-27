@@ -166,6 +166,12 @@ module = ExtractUtilsModule(
         'vendor/lib64/libcne.so': blob_fixup().call(fix_ctwo_cne),
         'vendor/lib64/vendor.libdpmframework.so': blob_fixup().call(fix_ctwo_dpm),
         'vendor/lib64/libgui_ctwo.so': blob_fixup().call(fix_ctwo_gui),
+        # These stock camera clients bind to Allocator V1 and call its legacy allocate method.
+        (
+            'vendor/lib64/hw/com.qti.chi.override.so',
+            'vendor/lib64/libcamximageformatutils.so',
+            'vendor/lib64/libchifeature2.so',
+        ): blob_fixup().remove_needed('android.hardware.graphics.allocator-V2-ndk.so'),
         'vendor/lib64/libmot_chi_desktop_helper.so': blob_fixup()
             .replace_needed('libgui_vendor.so', 'libgui_ctwo.so'),
         # Gatekeeper uses the same verified kernel interfaces as KeyMint.

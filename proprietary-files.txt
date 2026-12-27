@@ -674,7 +674,7 @@ vendor/lib64/com.qualcomm.qti.mcx.usecase.extension.so
 vendor/lib64/hw/camera.qcom.sm8650.so
 vendor/lib64/hw/camera.qcom.so
 vendor/lib64/hw/com.qti.chi.offline.so
-vendor/lib64/hw/com.qti.chi.override.so
+vendor/lib64/hw/com.qti.chi.override.so|94c2dc5c2e69250f10d2b6a1af92e84eb1b4b667|5460f417cf3cf0135608b3af40eb94832545a3c4
 vendor/lib64/libBSTHDRDETECT.so
 vendor/lib64/libBSTMultiExpoGainHDR.so
 vendor/lib64/libBSTNodeUtils.so
@@ -699,13 +699,13 @@ vendor/lib64/libcamxcommonutils.so
 vendor/lib64/libcamxexternalformatutils.so
 vendor/lib64/libcamxfdengine.so
 vendor/lib64/libcamxhwnodecontext.so
-vendor/lib64/libcamximageformatutils.so
+vendor/lib64/libcamximageformatutils.so|7bdba6254ffe3568e51d554c3b007f031b06787f|37f04212a6e7549fdb88752c73c1913257443a4b
 vendor/lib64/libcamxncsdatafactory.so
 vendor/lib64/libcamxqsatalgo.so
 vendor/lib64/libcamxsettingsmanager.so
 vendor/lib64/libcamxstatscore.so
 vendor/lib64/libcamxswispiqmodule.so
-vendor/lib64/libchifeature2.so
+vendor/lib64/libchifeature2.so|23c206c0ccce4456c2a6b2f7b69a6e73e55d86c3|d3e0281b181cca1ef914be6fe8a20021e6e94892
 vendor/lib64/libchilog.so
 vendor/lib64/libcom.qti.chinodeutils.so
 vendor/lib64/libcommonchiutils.so
