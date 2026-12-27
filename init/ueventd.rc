@@ -255,6 +255,10 @@ subsystem mem_buf_vm
 /dev/goodix_fp            0660   system     system
 /sys/class/fingerprint/fpc1020 nav        0440     system    system
 /sys/class/fingerprint/fpc1020 irq        0440     system    system
+
+# sensors.moto_ext (sensors HAL, uid system) writes these touchscreen_mmi nodes
+/sys/devices/virtual/touchscreen/primary   udfps_enabled        0660   system   system
+/sys/devices/virtual/touchscreen/primary   double_tap_enabled   0660   system   system
 /sys/class/fingerprint/fpc1020 irq_cnt    0440     system    system
 /sys/class/fingerprint/fpc1020 dev_enable 0220     system    system
 /sys/class/fingerprint/fpc1020 vendor     0444     system    system

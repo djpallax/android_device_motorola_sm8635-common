@@ -11,6 +11,8 @@ hal_attribute_service(hal_moto_panel, hal_moto_panel_aidl_service)
 
 hal_client_domain(surfaceflinger, hal_moto_panel)
 hal_client_domain(hal_fingerprint_default, hal_moto_panel)
+# SystemUI (UdfpsDisplayMode) turns on the fingerprint local HBM with setMode(HIGH_BRIGHT_FOD).
+hal_client_domain(platform_app, hal_moto_panel)
 binder_call(hal_moto_panel_client, hal_moto_panel_server)
 # IDisplayPanel can call back through IVideoCallback.
 binder_call(hal_moto_panel_server, hal_moto_panel_client)
