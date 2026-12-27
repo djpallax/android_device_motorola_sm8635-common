@@ -175,6 +175,20 @@ bluetooth.profile.csip.set_coordinator.enabled=true
 bluetooth.profile.mcp.server.enabled=true
 bluetooth.profile.ccp.server.enabled=true
 bluetooth.profile.hap.client.enabled=true
+# Classic profiles: without these the stack starts with LE Audio only and
+# A2DP/HFP/AVRCP headsets pair but never get an audio profile.
+bluetooth.profile.a2dp.source.enabled=true
+bluetooth.profile.asha.central.enabled=true
+bluetooth.profile.avrcp.target.enabled=true
+bluetooth.profile.gatt.enabled=true
+bluetooth.profile.hfp.ag.enabled=true
+bluetooth.profile.hid.device.enabled=true
+bluetooth.profile.hid.host.enabled=true
+bluetooth.profile.map.server.enabled=true
+bluetooth.profile.opp.enabled=true
+bluetooth.profile.pan.nap.enabled=true
+bluetooth.profile.pan.panu.enabled=true
+bluetooth.profile.pbap.server.enabled=true
 persist.vendor.qcom.bluetooth.dualmode_transport_support=true
 audio.offload.disable=false
 audio.offload.min.duration.secs=60
