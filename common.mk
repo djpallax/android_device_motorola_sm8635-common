@@ -118,6 +118,22 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += Sm8635ImsTelephonyOverlay Sm8635IwlanFrameworksOverlay
 PRODUCT_PACKAGES += CneApp.libvndfwk_detect_jni.qti_vendor_symlink
 
+# QTI telephony libraries required by QtiTelephony (com.qti.phone) and ims.apk; without them both crash-loop
+# (NoClassDefFoundError org.codeaurora.ims.utils.QtiCarrierConfigHelper). Built from vendor/codeaurora/telephony.
+PRODUCT_PACKAGES += \
+    extphonelib \
+    extphonelib.xml \
+    ims-ext-common \
+    ims_ext_common.xml \
+    qti-telephony-hidl-wrapper \
+    qti_telephony_hidl_wrapper.xml \
+    qti-telephony-utils \
+    qti_telephony_utils.xml
+
+# CneApp needs READ_PHONE_STATE granted by default.
+PRODUCT_COPY_FILES += \
+    device/motorola/sm8635-common/configs/permissions/default-permissions-qti-cne.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-qti-cne.xml
+
 PRODUCT_COPY_FILES += \
     device/motorola/sm8635-common/init/dpm.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dpm.rc
 
