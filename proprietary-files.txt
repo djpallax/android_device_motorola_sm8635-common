@@ -920,7 +920,6 @@ vendor/etc/display/thermallevel_to_fps.xml
 vendor/lib64/libdpps.so
 vendor/lib64/libqrtrclient.so
 vendor/lib64/libdisp-aba.so
-vendor/lib64/android.frameworks.sensorservice@1.0.so
 
 # Motorola panel interface
 vendor/bin/hw/com.motorola.hardware.display.panel-service
