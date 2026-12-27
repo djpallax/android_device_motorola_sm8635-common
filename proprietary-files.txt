@@ -180,6 +180,7 @@ vendor/lib64/libqsap_sdk.so
 vendor/lib64/libril-db.so
 vendor/lib64/libril-legacy.so
 vendor/lib64/librilqmimiscservices.so
+vendor/lib64/android.frameworks.sensorservice-V1-ndk.so;MODULE_SUFFIX=_stock|0ed47d9695dafb8c864e40a5c7cb57207b0f2ce9
 vendor/lib64/libsensorndkbridge.so
 vendor/lib64/libsystem_health_mon.so
 vendor/lib64/libxml.so

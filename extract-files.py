@@ -153,6 +153,7 @@ module = ExtractUtilsModule(
             'vendor.qti.imsrtpservice@3.1',
         ): ims_system_ext_lib,
         (
+            'android.frameworks.sensorservice-V1-ndk',
             'android.hardware.bluetooth.audio-V3-ndk',
             'libtensorflowlite_c',
             'vendor.qti.hardware.bluetooth.audio-V2-ndk',
