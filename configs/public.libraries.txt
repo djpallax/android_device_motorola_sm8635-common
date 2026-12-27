@@ -2,3 +2,12 @@
 # SPDX-License-Identifier: Apache-2.0
 
 libOpenCL.so
+# FastRPC (Hexagon DSP/NPU) and FastCV, published to apps like stock.
+libadsprpc.so
+libcdsprpc.so
+libfastcvopt.so
+# QNN 2.20 runtime from the stock vendor (HTP V73), for apps using the NPU.
+libQnnHtp.so
+libQnnHtpPrepare.so
+libQnnHtpV73Stub.so
+libQnnSystem.so
