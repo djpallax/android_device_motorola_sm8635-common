@@ -153,7 +153,6 @@ vendor/lib64/libmotext_inf.so
 vendor/lib64/libnicm.so
 vendor/lib64/libnicm_dsi.so
 vendor/lib64/libnicm_utils.so
-vendor/lib64/libprotobuf-cpp-full-21.7.so
 vendor/lib64/libqcrilDataModule.so
 vendor/lib64/libqcrilNr.so
 vendor/lib64/libqcrilNrCellInfoModule.so
