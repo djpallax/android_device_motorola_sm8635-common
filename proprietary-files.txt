@@ -902,11 +902,13 @@ vendor/lib64/libsdm-color.so
 vendor/lib64/libsdm-colormgr-algo.so
 vendor/lib64/libsdm-disp-vndapis.so
 vendor/lib64/libsdmextension.so
-vendor/lib64/libsnapdragoncolor-manager.so
 vendor/lib64/libsnapdragoncolor-qdcm.so
 vendor/lib64/libtestutils.so
 vendor/lib64/libtinyxml2_1.so
 vendor/lib64/libvmfilexfer.so
+
+# CTWO Snapdragon Color parser
+vendor/lib64/libsnapdragoncolor-manager.so|924e5bb56d23bbc27b41fd52a8c8145226b2948a|97f4eaba117d216f5affa4a57c5a75c5e2daa782
 
 # Display config and runtime-loaded libraries from 42-20-3. Without
 # snapdragon_color_libs_config.xml the composer crashes in StcManager::Init.

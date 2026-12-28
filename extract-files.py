@@ -150,6 +150,10 @@ module = ExtractUtilsModule(
         ): ims_system_ext_lib,
     },
     blob_fixups={
+        # The STC parser allocates the smaller stock XMLDocument on its stack.
+        'vendor/lib64/libsnapdragoncolor-manager.so': blob_fixup().replace_needed(
+            'libtinyxml2.so', 'libtinyxml2_1.so',
+        ),
         # Private stock linker names keep source and stock install targets distinct.
         'vendor/bin/hw/android.hardware.wifi-service_stock': blob_fixup().replace_needed(
             'libwifi-hal.so', 'libwifi-hal_stock.so',
