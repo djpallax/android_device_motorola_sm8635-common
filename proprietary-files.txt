@@ -15,6 +15,16 @@ vendor/lib64/libminkdescriptor.so
 vendor/lib64/libqcbor.so
 vendor/lib64/vendor.qti.hardware.qseecom-V1-ndk.so
 
+# Stock qseecomd listeners and their private dependency.
+vendor/lib64/libGPreqcancel.so|8494efb105dd29e9d6f58b59dc53256844684ca2
+vendor/lib64/libGPreqcancel_svc.so|5a55e0ac55c2d885af906ff28165e6dfccb25dac
+vendor/lib64/libdrmtime.so|c24942e0c5a70e1a7c47c1e1f3fd3a0b195684ce
+vendor/lib64/libgpt.so|7a3d69749b042041b46857eff12f277f1eda208f
+vendor/lib64/libops.so|9020a62b9daaa7dfec13fade45ca0fd882a4028f
+vendor/lib64/librpmb.so|c6012f28b199c0ecae79c12ff4b1c09af0b82be4
+vendor/lib64/libspl.so|8c63219c7d52ebda42962c34937fb4f3b61bd341
+vendor/lib64/libssd.so|50912a1dfe1a2be71b74c5975b7873655d3d4ee2
+
 # SSGTZ and trusted application autoload configuration.
 vendor/bin/ssgtzd
 vendor/etc/init/ssgtzd.rc
