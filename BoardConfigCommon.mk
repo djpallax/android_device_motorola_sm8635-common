@@ -35,11 +35,16 @@ BOARD_SUPPORTS_OPENSOURCE_STHAL := true
 BOARD_SUPPORTS_SOUND_TRIGGER := true
 
 # Independently built kernel and matching module artifacts.
+SM8635_KERNEL_PREBUILT_DIR := device/motorola/sm8635-common/kernel-prebuilt
+# PAL needs matching kernel headers even with a prebuilt Image.
+SM8635_KERNEL_HEADER_SOURCE := $(SM8635_KERNEL_PREBUILT_DIR)/header-source
 TARGET_KERNEL_SOURCE := kernel/motorola/sm8635
+ifneq ($(wildcard $(SM8635_KERNEL_HEADER_SOURCE)/Makefile),)
+TARGET_KERNEL_SOURCE := $(SM8635_KERNEL_HEADER_SOURCE)
+endif
 # Lineage requires a configuration when the kernel source exists, even when
 # selecting a prebuilt; CTWO appends its device fragment after this list.
 TARGET_KERNEL_CONFIG := gki_defconfig vendor/pineapple_GKI.config
-SM8635_KERNEL_PREBUILT_DIR := device/motorola/sm8635-common/kernel-prebuilt
 TARGET_PREBUILT_KERNEL := $(SM8635_KERNEL_PREBUILT_DIR)/Image
 TARGET_FORCE_PREBUILT_KERNEL := true
 # Stock ctwo boot_b is Linux 6.1.157. No kernel source Makefile in a prebuilt checkout.
