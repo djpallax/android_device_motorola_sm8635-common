@@ -9,6 +9,11 @@ BOARD_VENDOR_KERNEL_MODULES := $(addprefix $(SM8635_KERNEL_PREBUILT_DIR)/vendor_
 BOARD_SYSTEM_KERNEL_MODULES := $(addprefix $(SM8635_KERNEL_PREBUILT_DIR)/system_dlkm/,$(strip $(shell cat $(SM8635_MODULE_CONFIG)/modules.load.system_dlkm)))
 BOARD_RECOVERY_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES)
 
+# Preserve module signatures.
+BOARD_DO_NOT_STRIP_RECOVERY_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
+
 # Preserve policy ordering and repeated requests; Android emits basenames.
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(SM8635_MODULE_CONFIG)/modules.load))
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(SM8635_MODULE_CONFIG)/modules.load.system_dlkm))
