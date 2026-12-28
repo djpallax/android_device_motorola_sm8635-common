@@ -185,7 +185,7 @@ on post-fs
 on property:vendor.qseecom.start_deferred=1 && property:vendor.sys.listeners.registered=true
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/qseecom-start.sh --start-deferred-clients
 
-service gki.modprobe /vendor/bin/system_dlkm_modprobe.sh
+service gki.modprobe /vendor/bin/sm8635-module-loader.sh gki
     class main
     user root
     group root system
@@ -193,7 +193,7 @@ service gki.modprobe /vendor/bin/system_dlkm_modprobe.sh
     oneshot
     seclabel u:r:vendor_modprobe:s0
 
-service vendor.modprobe /vendor/bin/vendor_modprobe.sh
+service vendor.modprobe /vendor/bin/sm8635-module-loader.sh vendor
     class main
     user root
     group root system

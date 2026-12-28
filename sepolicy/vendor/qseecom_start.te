@@ -1,6 +1,8 @@
 vendor_internal_prop(vendor_qseecom_start_prop)
 
 set_prop(vendor_modprobe, vendor_qseecom_start_prop)
+vendor_internal_prop(vendor_sm8635_module_status_prop)
+set_prop(vendor_modprobe, vendor_sm8635_module_status_prop)
 
 allow { vendor_init vendor_modprobe } {
     vendor_dmabuf_qseecom_heap_device

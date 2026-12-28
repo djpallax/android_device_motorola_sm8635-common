@@ -8,6 +8,13 @@ prebuilt_etc {
     vendor: true,
 }
 
+sh_binary {
+    name: "sm8635_module_loader",
+    src: "sm8635-module-loader.sh",
+    filename: "sm8635-module-loader.sh",
+    vendor: true,
+}
+
 prebuilt_etc {
     name: "init.qcril.rc",
     src: "init.qcril.rc",
