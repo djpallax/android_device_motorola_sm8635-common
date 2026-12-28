@@ -1,6 +1,8 @@
 #!/vendor/bin/sh
 # SPDX-License-Identifier: Apache-2.0
 
+export PATH=/vendor/bin
+
 log_error() {
     echo "qseecom-start: $*" > /dev/kmsg
 }
@@ -26,6 +28,28 @@ listeners_ready() {
     [ "$(getprop vendor.sys.listeners.registered)" = true ]
 }
 
+modules_ready() {
+    [ "$(getprop vendor.all.modules.ready)" = 1 ]
+}
+
+if [ "$1" = --wait-for-modules ]; then
+    attempts=0
+    until modules_ready; do
+        if [ "$(getprop vendor.sm8635.vendor_modules.status)" = failed ]; then
+            log_error "Module loader reported failure"
+            exit 1
+        fi
+        if [ "$attempts" -ge 600 ]; then
+            log_error "Timed out waiting for vendor.all.modules.ready=1"
+            setprop vendor.qseecom.modules_pending 1 || log_error "Failed to defer module startup"
+            exit 1
+        fi
+        sleep 0.1
+        attempts=$((attempts + 1))
+    done
+    exit 0
+fi
+
 if [ "$1" = --start-deferred-clients ]; then
     # Recheck both properties when init executes the queued action.
     if [ "$(getprop vendor.qseecom.start_deferred)" = 1 ] && listeners_ready; then
@@ -36,8 +60,14 @@ if [ "$1" = --start-deferred-clients ]; then
     exit 0
 fi
 
+if [ "$1" = --after-module-timeout ] &&
+    [ "$(getprop vendor.qseecom.modules_pending)" != 1 ]; then
+    exit 0
+fi
+
 # Init continues past a failed wait. Verify the kernel character devices
 # before asking init to start qseecomd.
+modules_ready || exit 1
 for node in /dev/smcinvoke /dev/dma_heap/qcom,qseecom /dev/dma_heap/qcom,qseecom-ta; do
     if [ ! -c "$node" ]; then
         log_error "Missing kernel interface: $node"
@@ -45,6 +75,9 @@ for node in /dev/smcinvoke /dev/dma_heap/qcom,qseecom /dev/dma_heap/qcom,qseecom
     fi
 done
 
+if [ "$(getprop vendor.qseecom.modules_pending)" = 1 ]; then
+    setprop vendor.qseecom.modules_pending 0 || exit 1
+fi
 start_service vendor.qseecomd || exit 1
 
 # Give the stock listeners up to five seconds before starting TEE clients.

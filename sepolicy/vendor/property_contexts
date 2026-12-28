@@ -4,5 +4,6 @@ ctl.start$vendor.qseecomd u:object_r:vendor_qseecom_start_prop:s0 exact string
 vendor.log.ssr.fdump_mpanic u:object_r:vendor_ssr_prop:s0 exact string
 ctl.start$vendor.gatekeeper_default u:object_r:vendor_qseecom_start_prop:s0 exact string
 vendor.qseecom.start_deferred u:object_r:vendor_qseecom_start_prop:s0 exact bool
+vendor.qseecom.modules_pending u:object_r:vendor_qseecom_start_prop:s0 exact bool
 vendor.sm8635.gki_modules.status u:object_r:vendor_sm8635_module_status_prop:s0 exact enum loading ready failed
 vendor.sm8635.vendor_modules.status u:object_r:vendor_sm8635_module_status_prop:s0 exact enum loading ready failed
