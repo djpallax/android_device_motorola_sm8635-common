@@ -1,0 +1,2 @@
+# The DSP listener serves the labeled sensor registry subtree.
+allow vendor_sensors vendor_persist_file:dir search;

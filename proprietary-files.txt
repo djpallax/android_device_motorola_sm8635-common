@@ -1004,3 +1004,11 @@ vendor/lib64/libdolbyottcameracontrol.so
 
 # DSP boot node writer used by init.sm8635.rc
 vendor/bin/init.qti.write.sh
+
+# Qualcomm Sensors Multi-HAL
+vendor/bin/sscrpcd|101e1eadb0835979b58d1e4356a720014409befd
+vendor/etc/init/vendor.sensors.sscrpcd.rc|df52901f1ad0fbc97d6070e28896a6be40154814
+vendor/lib64/libqsh.so|99785dc1cf0d9b99acb824006740fa3bdd2f90cb
+vendor/lib64/libsnsutils.so|6a1ff5386590534e75972ad37faacf020387b5a5
+vendor/lib64/libsnsdiaglog.so|321867b0f4be0e7a1c33eb0c3bf61fa0d0da279a
+vendor/lib64/libsns_device_mode_stub.so|d477474c63f85eb16d7a0e564d870333ff30756c

@@ -1,0 +1,2 @@
+# Reach the existing sensor registry below the persist mount.
+allow hal_sensors_default vendor_persist_file:dir search;
