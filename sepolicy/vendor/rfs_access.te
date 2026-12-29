@@ -1,2 +1,5 @@
 # MPSS reads golden files through the stock read-only FSG mount.
 r_dir_file(vendor_rfs_access, fsg_file)
+
+# Traverse the persist mount to reach the labeled RFS subtree.
+allow vendor_rfs_access vendor_persist_file:dir search;
