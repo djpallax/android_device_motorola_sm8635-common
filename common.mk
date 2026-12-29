@@ -184,3 +184,8 @@ PRODUCT_PACKAGES += \
 
 # Reverse wireless charging through the OSS charger driver.
 PRODUCT_PACKAGES += vendor.lineage.powershare-service.default
+
+# Qualcomm GNSS uses the existing LOWI service.
+PRODUCT_COPY_FILES += \
+    device/motorola/sm8635-common/init/init.gnss.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.gnss.rc \
+    frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml

@@ -242,6 +242,9 @@ module = ExtractUtilsModule(
                 'android.frameworks.sensorservice-V1-ndk.so',
                 'android.frameworks.sensorservice-V1-ndk_stock.so',
             ),
+        'vendor/lib64/libgnss.so': blob_fixup().replace_needed(
+            'libsensorndkbridge.so', 'libsensorndkbridge_stock.so',
+        ),
         'vendor/lib64/libmdmcutback.so': blob_fixup().replace_needed(
             'libsensorndkbridge.so', 'libsensorndkbridge_stock.so',
         ),
