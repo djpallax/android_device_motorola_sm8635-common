@@ -913,7 +913,8 @@ vendor/lib64/libclstc_algorithm_adapter.so|a0c8a7eb66b321e88d398f024b51d00e0e4ea
 vendor/lib64/libclstc_gcp_adapter.so|e9976547955976c3ec20294a8d8c780591dca003
 vendor/lib64/libsnapdragoncolor-manager.so|924e5bb56d23bbc27b41fd52a8c8145226b2948a|97f4eaba117d216f5affa4a57c5a75c5e2daa782
 
-# CTWO DPPS
+# CTWO DPPS and backlight calibration
+vendor/lib64/libbacklight-calib.so|19ce892c7216a31ada9a20110f52eca19d1e467b
 vendor/lib64/libdpps.so|131859a893e0c41b5f5fc78699159feb2e62d191|2d77ab31c9c8b46e01ecac5a1a376c7fab69f96c
 
 # Display config and runtime-loaded libraries from 42-20-3. Without
