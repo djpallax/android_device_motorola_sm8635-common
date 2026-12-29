@@ -6,6 +6,9 @@
 
 from hashlib import sha256
 from pathlib import Path
+from struct import pack_into, unpack_from
+
+from extract_utils.elf_parser import ELFFile
 
 from extract_utils.fixups_blob import blob_fixup
 from extract_utils.fixups_lib import lib_fixups
@@ -28,70 +31,95 @@ def ims_system_ext_lib(lib: str, partition: str):
     return f'{lib}_system_ext' if partition == 'system_ext' else None
 
 
-def binder_trace_map(tmp_dir):
-    # OS_android.cpp forwards the old binder calls to these public functions.
-    symbols = Path(tmp_dir) / 'trace.map'
-    symbols.write_text(
-        '_ZN7android6binder12atrace_beginEmPKc _ZN7android6binder2os11trace_beginEmPKc\n'
-        '_ZN7android6binder10atrace_endEm _ZN7android6binder2os9trace_endEm\n'
-    )
-    return str(symbols)
+def fix_binder_trace_imports(path, *elf_options):
+    names = {
+        b'_ZN7android6binder12atrace_beginEmPKc': b'_ZN7android6binder2os11trace_beginEmPKc',
+        b'_ZN7android6binder10atrace_endEm': b'_ZN7android6binder2os9trace_endEm',
+    }
+    # Reserve strings with patchelf, then change only the undefined symbols'
+    # name offsets. Reordering .dynsym invalidates Android packed relocations.
+    command = [patchelf_version_path_map['0_18'], '--page-size', '4096']
+    for name in names.values():
+        command.extend(('--add-needed', name.decode()))
+    run_cmd([*command, *elf_options, str(path)])
+    run_cmd([
+        patchelf_version_path_map['0_18'], '--page-size', '4096',
+        *(arg for name in names.values() for arg in ('--remove-needed', name.decode())),
+        str(path),
+    ])
+
+    data = bytearray(path.read_bytes())
+    with path.open('rb') as stream:
+        elf = ELFFile(stream)
+        sections = list(elf.iter_sections())
+        symbols = next(section for section in sections if section.sh_type == 11)  # SHT_DYNSYM
+        strings = sections[symbols.sh_link]
+        if elf.bits != 64 or symbols.sh_entsize != 24:
+            raise ValueError('Unexpected dynamic symbol table format')
+        start = strings.sh_offset
+        table = bytes(data[start:start + strings.sh_size])
+        renamed = set()
+        for offset in range(symbols.sh_offset, symbols.sh_offset + symbols.sh_size, 24):
+            name_offset = unpack_from('<I', data, offset)[0]
+            name = table[name_offset:table.index(b'\0', name_offset)]
+            if name not in names:
+                continue
+            if unpack_from('<H', data, offset + 6)[0] != 0 or name in renamed:
+                raise ValueError(f'Expected one undefined import for {name!r}')
+            replacement = table.index(b'\0' + names[name] + b'\0') + 1
+            pack_into('<I', data, offset, replacement)
+            renamed.add(name)
+        if renamed != names.keys():
+            raise ValueError('Missing binder trace imports')
+    path.write_bytes(data)
 
 
-def fix_ctwo_cne(_ctx, _file, file_path, *, tmp_dir, **_kwargs):
+def fix_ctwo_cne(_ctx, _file, file_path, **_kwargs):
     path = Path(file_path)
     before = 'dca072927b0c3991eb994b669c994f1af1a2d729c437f5a1b85199240364356a'
-    after = 'e6b795728001dc332e78f8defa6a325c4b6eb6ba2d484a9c5078bd709982368f'
+    after = '0e0b7ca281ec3f8fa7f6554329521bfb02440206146803b5dbfc3e4d45540d42'
     digest = sha256(path.read_bytes()).hexdigest()
     if digest == after:
         return
     if digest != before:
         raise ValueError('Unexpected libcne.so, check its ABI first')
-    run_cmd([
-        patchelf_version_path_map['0_18'], '--page-size', '4096',
-        '--rename-dynamic-symbols', binder_trace_map(tmp_dir), str(path),
-    ])
+    fix_binder_trace_imports(path)
     if sha256(path.read_bytes()).hexdigest() != after:
         raise ValueError('Unexpected output from ctwo CNE fixup')
 
 
-def fix_ctwo_dpm(_ctx, _file, file_path, *, tmp_dir, **_kwargs):
+def fix_ctwo_dpm(_ctx, _file, file_path, **_kwargs):
     path = Path(file_path)
     before = '95d2cf4403a667b89bc68c9d505460644920c32d9d8fac868d9de7e13b10741b'
-    after = '80e6a73302b420efd6f17b03d9aacc641b4f938119601d4056846852f894c356'
+    after = '7ea03e39ccc2398b8f29dca6fa11c1e29b02ed5366977592777d5e5afe2cf309'
     digest = sha256(path.read_bytes()).hexdigest()
     if digest == after:
         return
     if digest != before:
         raise ValueError('Unexpected vendor.libdpmframework.so, check its ABI first')
     # Lineage's HIDL compatibility library provides the legacy Parcel::setData.
-    run_cmd([
-        patchelf_version_path_map['0_18'], '--page-size', '4096',
-        '--rename-dynamic-symbols', binder_trace_map(tmp_dir),
-        '--add-needed', 'libhidlbase_shim.so', str(path),
-    ])
+    fix_binder_trace_imports(path, '--add-needed', 'libhidlbase_shim.so')
     if sha256(path.read_bytes()).hexdigest() != after:
         raise ValueError('Unexpected output from ctwo DPM fixup')
 
 
-def fix_ctwo_gui(_ctx, _file, file_path, *, tmp_dir, **_kwargs):
+def fix_ctwo_gui(_ctx, _file, file_path, **_kwargs):
     # The camera helper allocates Android 14 BufferItems. The current
     # libgui_vendor uses a different size and different method signatures.
     path = Path(file_path)
     before = '98e2ea3121724115c6a0f3b26242f4ce34236c5882567418e9c0aa787bfb995d'
-    after = '72525919859eb051c47ca6415343f152914a26940db466d39bcd47de272cc896'
+    after = 'ba7b628374609f391669f715e224cc705d84aadb0fe97c23e126d7c1190500d5'
     digest = sha256(path.read_bytes()).hexdigest()
     if digest == after:
         return
     if digest != before:
         raise ValueError('Unexpected ctwo libgui_vendor.so, check its ABI first')
 
-    run_cmd([
-        patchelf_version_path_map['0_18'], '--page-size', '4096',
-        '--rename-dynamic-symbols', binder_trace_map(tmp_dir), '--set-soname', 'libgui_ctwo.so',
+    fix_binder_trace_imports(
+        path, '--set-soname', 'libgui_ctwo.so',
         '--replace-needed', 'android.hardware.graphics.common-V4-ndk.so',
-        'android.hardware.graphics.common-V7-ndk.so', str(path),
-    ])
+        'android.hardware.graphics.common-V7-ndk.so',
+    )
     if sha256(path.read_bytes()).hexdigest() != after:
         raise ValueError('Unexpected output from ctwo GUI fixup')
 
