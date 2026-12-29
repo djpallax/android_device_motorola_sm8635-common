@@ -150,8 +150,11 @@ module = ExtractUtilsModule(
         ): ims_system_ext_lib,
     },
     blob_fixups={
-        # The STC parser allocates the smaller stock XMLDocument on its stack.
-        'vendor/lib64/libsnapdragoncolor-manager.so': blob_fixup().replace_needed(
+        # Use the stock XMLDocument layout for the DPPS and STC parsers.
+        (
+            'vendor/lib64/libdpps.so',
+            'vendor/lib64/libsnapdragoncolor-manager.so',
+        ): blob_fixup().replace_needed(
             'libtinyxml2.so', 'libtinyxml2_1.so',
         ),
         # Private stock linker names keep source and stock install targets distinct.

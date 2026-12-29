@@ -913,6 +913,9 @@ vendor/lib64/libclstc_algorithm_adapter.so|a0c8a7eb66b321e88d398f024b51d00e0e4ea
 vendor/lib64/libclstc_gcp_adapter.so|e9976547955976c3ec20294a8d8c780591dca003
 vendor/lib64/libsnapdragoncolor-manager.so|924e5bb56d23bbc27b41fd52a8c8145226b2948a|97f4eaba117d216f5affa4a57c5a75c5e2daa782
 
+# CTWO DPPS
+vendor/lib64/libdpps.so|131859a893e0c41b5f5fc78699159feb2e62d191|2d77ab31c9c8b46e01ecac5a1a376c7fab69f96c
+
 # Display config and runtime-loaded libraries from 42-20-3. Without
 # snapdragon_color_libs_config.xml the composer crashes in StcManager::Init.
 vendor/etc/snapdragon_color_libs_config.xml
@@ -925,7 +928,6 @@ vendor/etc/display/advanced_sf_offsets.xml
 vendor/etc/display/default-log-mask.cfg
 vendor/etc/display/qdcm_calib_data_mipi_mot_video_dummy_qhd.json
 vendor/etc/display/thermallevel_to_fps.xml
-vendor/lib64/libdpps.so
 vendor/lib64/libqrtrclient.so
 vendor/lib64/libdisp-aba.so
 
