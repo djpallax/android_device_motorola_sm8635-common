@@ -21,6 +21,9 @@ subsystem mem_buf_vm
 /dev/dma_heap/qcom,qseecom      0444   system   system
 /dev/dma_heap/qcom,qseecom-ta   0444   system   system
 /dev/dma_heap/qcom,display      0444   system   system
+/dev/dma_heap/qcom,secure-pixel      0444   system   system
+/dev/dma_heap/qcom,secure-non-pixel  0444   system   system
+/dev/dma_heap/qcom,cma-secure-cdsp   0444   system   system
 
 # Stock Qualcomm audio DSP and AGM device permissions.
 /dev/adsprpc-smd          0664   system   system
@@ -39,11 +42,19 @@ subsystem mem_buf_vm
 /dev/synx_device          0660   root     camera
 /dev/ubwcp               0660   root     camera
 /dev/laser               0660   system   camera
+/dev/spec_sync           0660   system   system
+
+# VL53L1 laser rangefinder controls, written by the sensors HAL for autofocus.
+/sys/devices/virtual/input/input*   do_flush           0660   system   input
+/sys/devices/virtual/input/input*   enable_ps_sensor   0660   system   input
+/sys/devices/virtual/input/input*   set_delay_ms       0660   system   input
+/sys/devices/virtual/input/input*   timing_budget      0660   system   input
 
 # Stock IPA and Qualcomm RMNET transport device permissions.
 /dev/ipa                 0660   radio    radio
 /dev/ipaNatTable         0660   radio    radio
 /dev/ipa_odl_ctl         0660   radio    radio
+/dev/ipa_lnx_stats_ioctl 0640   radio    radio
 /dev/ipa_adpl            0660   system   vendor_adpl_odl
 /dev/wwan_ioctl          0660   radio    radio
 /dev/rmnet_ctrl          0660   usb      usb
@@ -63,3 +74,20 @@ subsystem mem_buf_vm
 # qseecomd drops to system before opening the stock UFS RPMB and GPT listener nodes.
 /dev/0:0:0:49476          0600   system   system
 /dev/0:0:0:4              0600   system   root
+
+# Stock modem control and data channels.
+/dev/at_mdm0             0640   radio    radio
+/dev/smd7                0660   bluetooth bluetooth
+/dev/smd11               0660   radio    radio
+/dev/smdcntl8            0640   radio    radio
+/dev/qmc_dma             0660   radio    radio
+/dev/qmc_cma             0660   radio    radio
+/dev/mhi_*_pipe_4        0660   system   system
+/dev/uio0                0660   system   system
+/dev/system_health_monitor 0644 radio    system
+
+# USB role switching.
+/sys/class/typec/port0           data_role        0660   system   usb
+/sys/class/typec/port0           port_type        0660   system   usb
+/sys/class/typec/port0           power_role       0660   system   usb
+/sys/class/typec/port0-partner   accessory_mode   0440   system   usb
