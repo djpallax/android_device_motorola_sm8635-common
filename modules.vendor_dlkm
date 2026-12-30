@@ -270,7 +270,6 @@ usb_f_gsi.ko
 usb_f_qdss.ko
 utags.ko
 videocc-volcano.ko
-watchdogtest.ko
 wcd937x_dlkm.ko
 wcd937x_slave_dlkm.ko
 wcd938x_dlkm.ko
@@ -284,3 +283,5 @@ wl2868c.ko
 wlan_firmware_service.ko
 wsa883x_dlkm.ko
 wsa884x_dlkm.ko
+sdca_registers_dlkm.ko
+wcd9378_dlkm.ko
