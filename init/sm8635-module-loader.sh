@@ -72,7 +72,10 @@ while read -r module rest || [ -n "$module" ]; do
 done < "$directory/modules.load"
 
 wait_for_jobs
-[ "$first" = 0 ] && [ "$failed" = 0 ] || fail "$1 module load failed"
+[ "$first" = 0 ] || fail "$1 module list is empty"
+# QSEECom checks its own device nodes. An optional driver must not stop boot.
+[ "$failed" = 0 ] ||
+    echo "sm8635-module-loader: continuing with failed $1 modules" > /dev/kmsg
 
 if [ "$1" = vendor ]; then
     [ "$(getprop vendor.sm8635.gki_modules.status)" = ready ] ||
