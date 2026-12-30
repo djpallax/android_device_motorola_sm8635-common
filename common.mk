@@ -127,6 +127,10 @@ PRODUCT_PACKAGES += \
     qti_telephony_utils_prd.xml
 PRODUCT_PACKAGES += CneApp.libvndfwk_detect_jni.qti_vendor_symlink
 
+# CneApp needs READ_PHONE_STATE granted by default.
+PRODUCT_COPY_FILES += \
+    device/motorola/sm8635-common/configs/permissions/default-permissions-qti-cne.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-qti-cne.xml
+
 PRODUCT_COPY_FILES += \
     device/motorola/sm8635-common/init/dpm.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dpm.rc
 
