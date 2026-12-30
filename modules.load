@@ -39,7 +39,6 @@ boot_stats.ko
 core_hang_detect.ko
 qcom_va_minidump.ko
 qcom_logbuf_vendor_hooks.ko
-qcom_logbuf_boot_log.ko
 hung_task_enh.ko
 msm_show_epoch.ko
 gh_tlmm_vm_mem_access.ko

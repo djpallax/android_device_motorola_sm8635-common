@@ -3,18 +3,9 @@
 
 prebuilt_etc {
     name: "init.sm8635.rc",
-    src: select(soong_config_variable("sm8635_init", "trace_post_fs"), {
-        true: "//device/motorola/ctwo:ctwo_traced_sm8635_init",
-        default: "init.sm8635.rc",
-    }),
+    src: "init.sm8635.rc",
     sub_dir: "init",
     vendor: true,
-}
-
-filegroup {
-    name: "sm8635_init_source",
-    srcs: ["init.sm8635.rc"],
-    visibility: ["//device/motorola/ctwo/diagnostics"],
 }
 
 sh_binary {
