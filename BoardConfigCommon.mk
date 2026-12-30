@@ -47,6 +47,8 @@ endif
 TARGET_KERNEL_CONFIG := gki_defconfig vendor/pineapple_GKI.config
 TARGET_PREBUILT_KERNEL := $(SM8635_KERNEL_PREBUILT_DIR)/Image
 TARGET_FORCE_PREBUILT_KERNEL := true
+# Generates the UAPI headers. The tree does not set a default version.
+TARGET_KERNEL_CLANG_VERSION := r547379
 # Stock ctwo boot_b is Linux 6.1.157. No kernel source Makefile in a prebuilt checkout.
 TARGET_KERNEL_VERSION := 6.1
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
