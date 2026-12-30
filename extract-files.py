@@ -248,6 +248,9 @@ module = ExtractUtilsModule(
         'vendor/lib64/libmdmcutback.so': blob_fixup().replace_needed(
             'libsensorndkbridge.so', 'libsensorndkbridge_stock.so',
         ),
+        # Suspend the idle WLAN link sooner.
+        'vendor/etc/wifi/kiwi_v2/WCNSS_qcom_cfg.ini': blob_fixup()
+            .regex_replace(r'(?m)^gRuntimePMDelay=500$', 'gRuntimePMDelay=400'),
         'vendor/lib64/hw/camera.qcom.so': blob_fixup()
             .replace_needed('libsensorndkbridge.so', 'libsensorndkbridge_stock.so')
             .replace_needed(

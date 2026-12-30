@@ -678,9 +678,9 @@ vendor/lib64/com.qualcomm.mcx.nonlinearmapper.so|93ac4a27cc8a6ce114a6de93e5fac91
 vendor/lib64/com.qualcomm.mcx.policy.mfl.so|2fa8eff3a5aa07a12ac87101161301641d741767|2ffccfabe4b5f177273999980330ef863582a0cf
 vendor/lib64/com.qualcomm.qti.mcx.usecase.extension.so|5e35432cd76f134410a0c641c0f049ac087ef98f|37423ad99caebcaad8cbf35a7ba49eb52703c8eb
 vendor/lib64/hw/camera.qcom.sm8650.so|8a7a976fdd04e0cfe5756ebcae1918fdf0dbaa72|2df4bbc265be993b267a3495d100c4e4b1be22a3
-vendor/lib64/hw/camera.qcom.so|4268e07819c68afd3c3ba9775ead0148cf4850b5|6f361ce04111b279a5c36334a8d36a7b150d710d
+vendor/lib64/hw/camera.qcom.so
 vendor/lib64/hw/com.qti.chi.offline.so|ecb6e0f075c78a45591588e43d0498cc3b405a06|dcede9ce4f162b2ff85e0456ce1dd2d24b0f1b6a
-vendor/lib64/hw/com.qti.chi.override.so|94c2dc5c2e69250f10d2b6a1af92e84eb1b4b667|637cb925445cb442b7589f4641f18db6009ede9a
+vendor/lib64/hw/com.qti.chi.override.so
 vendor/lib64/libBSTHDRDETECT.so
 vendor/lib64/libBSTMultiExpoGainHDR.so
 vendor/lib64/libBSTNodeUtils.so
@@ -711,7 +711,7 @@ vendor/lib64/libcamxqsatalgo.so
 vendor/lib64/libcamxsettingsmanager.so
 vendor/lib64/libcamxstatscore.so
 vendor/lib64/libcamxswispiqmodule.so
-vendor/lib64/libchifeature2.so|23c206c0ccce4456c2a6b2f7b69a6e73e55d86c3|5a6f2462f76ccdb97be3c336d6bf06bc06198bbe
+vendor/lib64/libchifeature2.so
 vendor/lib64/libchilog.so
 vendor/lib64/libcom.qti.chinodeutils.so
 vendor/lib64/libcommonchiutils.so|c017fa9709a32ba9ac364335c38edd7d7e474007|e671931c61e779e8ee1f13e86f516b1ee7f67fa1
@@ -1057,3 +1057,11 @@ vendor/lib64/libxtadapter.so|895bc8cd8cf7c19606a624ebe39901d249b0e6cf
 vendor/lib64/qcril_client.so|a81ea59522417587177c33c98fc9f12da347fdc0
 vendor/lib64/vendor.qti.gnss-V5-ndk.so|d3b03cce324d06b85a5c12a363400895675170c5
 vendor/lib64/vendor.qti.gnss-service.so|5a3e203531a4cff855da3782cbde24bf7470dad4
+
+# Stock post-boot kernel tuning (s2idle, low power states, WALT)
+vendor/bin/init.kernel.post_boot-cliffs.sh
+vendor/bin/init.kernel.post_boot-cliffs_2_2_1.sh
+vendor/bin/init.kernel.post_boot-cliffs_2_3_0.sh
+vendor/bin/init.kernel.post_boot-cliffs_3_3_1.sh
+vendor/bin/init.kernel.post_boot-cliffs_default_3_4_1.sh
+vendor/bin/init.kernel.post_boot.sh
