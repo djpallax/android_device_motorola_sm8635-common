@@ -214,3 +214,25 @@ on property:sys.boot_completed=1
     # The wireless TX attribute is created by the charger after ADSP startup.
     chown system system /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/tx_mode
     chmod 0660 /sys/devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/tx_mode
+
+# Wake the touchscreen once boot completes (otherwise it only responds after a lock/unlock cycle).
+service vendor.ctwo-touch /vendor/bin/init.ctwo.touch.sh
+    class core
+    user root
+    group root
+    oneshot
+    disabled
+
+# Post-boot kernel tuning like the stock init.qti.kernel.rc (stock init.kernel.post_boot*.sh).
+# Among other things it sets /sys/power/mem_sleep to s2idle and enables the low power states
+# (qcom_lpm sleep_disabled=N).
+service vendor.kernel-post-boot /vendor/bin/init.kernel.post_boot.sh
+    class core
+    user root
+    group root system wakelock graphics
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start vendor.ctwo-touch
+    start vendor.kernel-post-boot
