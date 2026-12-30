@@ -2,3 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 libOpenCL.so
+
+# Stock-public dependencies of MotoCamera4's bundled CTWO portrait JNI libraries.
+libarcsoft_qnnhtp.so
+libcdsprpc.so
