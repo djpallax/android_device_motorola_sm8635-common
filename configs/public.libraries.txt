@@ -6,3 +6,13 @@ libOpenCL.so
 # Stock-public dependencies of MotoCamera4's bundled CTWO portrait JNI libraries.
 libarcsoft_qnnhtp.so
 libcdsprpc.so
+
+# FastRPC (Hexagon DSP/NPU) and FastCV, published to apps like stock.
+libadsprpc.so
+libfastcvopt.so
+
+# QNN 2.20 runtime from the stock vendor (HTP V73), for apps using the NPU.
+libQnnHtp.so
+libQnnHtpPrepare.so
+libQnnHtpV73Stub.so
+libQnnSystem.so
