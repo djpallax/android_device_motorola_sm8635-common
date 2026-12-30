@@ -517,6 +517,10 @@ vendor/lib64/vendor.dolby.dms-V1-ndk.so
 vendor/lib64/vendor.dolby.hardware.dms@2.0.so
 vendor/lib64/vendor.dolby.hardware.dms@2.1.so
 
+# Camera - CamX tintless and BITML face detection (CTWO A171SUVH.42-20-1)
+vendor/lib64/bm3b73v04s12n50.bin|46c103b40802c4fb9251a2435664ee84ffe30edb
+vendor/lib64/libcamxtintlessalgo.so|5d1463fc703aef04992db03b64128a8dc1f3c79e
+
 # Camera provider, CamX, CHI and processing components
 vendor/bin/hw/vendor.qti.camera.provider-service_64
 vendor/etc/eva/facedetection/bias.dat
