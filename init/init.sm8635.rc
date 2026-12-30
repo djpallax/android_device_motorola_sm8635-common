@@ -225,8 +225,8 @@ service vendor.ctwo-touch /vendor/bin/init.ctwo.touch.sh
 
 # Post-boot kernel tuning like the stock init.qti.kernel.rc (stock init.kernel.post_boot*.sh).
 # Among other things it sets /sys/power/mem_sleep to s2idle and enables the low power states
-# (qcom_lpm sleep_disabled=N).
-service vendor.kernel-post-boot /vendor/bin/init.kernel.post_boot.sh
+# (qcom_lpm sleep_disabled=N). The stock script has no shebang, so init cannot execute it directly.
+service vendor.kernel-post-boot /vendor/bin/sh /vendor/bin/init.kernel.post_boot.sh
     class core
     user root
     group root system wakelock graphics
