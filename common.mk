@@ -127,6 +127,10 @@ PRODUCT_PACKAGES += \
     qti_telephony_utils_prd.xml
 PRODUCT_PACKAGES += CneApp.libvndfwk_detect_jni.qti_vendor_symlink
 
+# CneApp needs READ_PHONE_STATE granted by default.
+PRODUCT_COPY_FILES += \
+    device/motorola/sm8635-common/configs/permissions/default-permissions-qti-cne.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-qti-cne.xml
+
 PRODUCT_COPY_FILES += \
     device/motorola/sm8635-common/init/dpm.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dpm.rc
 
@@ -147,6 +151,8 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml \
+    frameworks/native/data/etc/android.hardware.telephony.cdma.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.cdma.xml \
+    frameworks/native/data/etc/android.hardware.telephony.mbms.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.mbms.xml \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \

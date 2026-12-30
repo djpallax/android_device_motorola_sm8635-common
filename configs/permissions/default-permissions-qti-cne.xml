@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CneApp (vendor/app) registers a PhoneStateListener; without READ_PHONE_STATE it crash-loops. -->
+<exceptions>
+    <exception package="com.qualcomm.qti.cne">
+        <permission name="android.permission.READ_PHONE_STATE" fixed="false"/>
+    </exception>
+</exceptions>
