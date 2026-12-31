@@ -96,6 +96,11 @@ vendor/bin/init.qti.kernel.sh
 vendor/bin/system_dlkm_modprobe.sh
 vendor/bin/vendor_modprobe.sh
 
+# Publishes the SoC name and model early. PAL selects its sku directory and the
+# ArcSoft camera libraries select their tuning from these properties.
+vendor/bin/init.qti.qcv.sh
+vendor/etc/init/init.qti.qcv.rc
+
 # Qualcomm audio DSP RPC and service registry
 vendor/bin/adsprpcd
 vendor/bin/dspservice
