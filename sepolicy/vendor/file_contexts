@@ -3,6 +3,7 @@
 /data/vendor/dolby(/.*)? u:object_r:vendor_dolby_file:s0
 /vendor/bin/hw/dolbycodec2    u:object_r:mediacodec_exec:s0
 /vendor/bin/init\.qcril\.mbn\.sh u:object_r:vendor_qti_init_shell_exec:s0
+/vendor/bin/init\.sm8635\.s2idle\.sh u:object_r:vendor_qti_init_shell_exec:s0
 /vendor/bin/qseecom-start\.sh u:object_r:vendor_modinstall-sh_exec:s0
 /vendor/bin/hw/android\.hardware\.wifi-service_stock u:object_r:hal_wifi_default_exec:s0
 /vendor/bin/sm8635-module-loader\.sh    u:object_r:vendor_modinstall-sh_exec:s0
