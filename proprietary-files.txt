@@ -927,6 +927,9 @@ vendor/lib/rfsa/adsp/libhalide_hexagon_remote_skel.so
 vendor/lib/rfsa/adsp/libmctfengine_skel.so
 vendor/lib/rfsa/adsp/libmlawbpostproc_dsp_skel.so
 
+# Camera segmentation host (CTWO A171SUVH.42-20-1)
+vendor/lib64/libqsegnet.so|17813bdfba63086d3a1df272d2536f8cb7ec86d7
+
 # Shared CDSP transport and media interfaces required by camera
 vendor/bin/cdsprpcd
 vendor/etc/init/vendor.qti.cdsprpc-service.rc
