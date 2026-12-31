@@ -4,5 +4,8 @@
 libOpenCL.so
 
 # Stock-public dependencies of MotoCamera4's bundled CTWO portrait JNI libraries.
+libmpbase.so
 libarcsoft_qnnhtp.so
+libarcsoft_turbo_hdr_raw.so
 libcdsprpc.so
+libqti-perfd-client.so
