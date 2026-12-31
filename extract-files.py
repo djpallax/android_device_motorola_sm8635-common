@@ -349,7 +349,8 @@ module = ExtractUtilsModule(
                 r'(?m)^on property:vendor\.gatekeeper\.is_security_level_spu=0\n'
                 r'    enable vendor\.gatekeeper_default\n?', '',
             ),
-        # Start the TEE KeyMint provider after the QSEECom device checks.
+        # Keep stock on-init removed: qseecom-start.sh queues KeyMint after
+        # module/device checks, before waiting for QSEECom listeners.
         'vendor/etc/init/android.hardware.security.keymint-service-qti.rc': blob_fixup()
             .regex_replace(r'(?m)^on init\n    start vendor\.keymint-qti\n\n', '')
             .regex_replace(r'(?m)^    class early_hal$(?!\n    disabled$)', '    class early_hal\n    disabled'),

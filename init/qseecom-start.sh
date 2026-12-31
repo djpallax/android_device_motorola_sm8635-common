@@ -8,7 +8,9 @@ log_error() {
 }
 
 start_service() {
+    echo "CTWO89 startup request=$1" > /dev/kmsg
     if setprop ctl.start "$1"; then
+        echo "CTWO89 startup queued=$1" > /dev/kmsg
         return 0
     else
         status=$?
@@ -18,8 +20,7 @@ start_service() {
 }
 
 start_clients() {
-    start_service vendor.qseecom-service &&
-        start_service vendor.keymint-qti || return 1
+    start_service vendor.qseecom-service || return 1
 
     # Retain the stock backend selection; never start an SPU replacement.
     backend=$(getprop vendor.gatekeeper.is_security_level_spu)
@@ -37,6 +38,7 @@ modules_ready() {
 }
 
 if [ "$1" = --wait-for-modules ]; then
+    echo "CTWO security-start phase=modules_wait" > /dev/kmsg
     attempts=0
     until modules_ready; do
         if [ "$(getprop vendor.sm8635.vendor_modules.status)" = failed ]; then
@@ -51,6 +53,7 @@ if [ "$1" = --wait-for-modules ]; then
         sleep 0.1
         attempts=$((attempts + 1))
     done
+    echo "CTWO security-start phase=modules_ready" > /dev/kmsg
     exit 0
 fi
 
@@ -82,15 +85,23 @@ for node in /dev/smcinvoke /dev/dma_heap/qcom,qseecom /dev/dma_heap/qcom,qseecom
     fi
 done
 
+echo "CTWO security-start phase=interfaces_ready" > /dev/kmsg
+
 if [ "$(getprop vendor.qseecom.modules_pending)" = 1 ]; then
     if ! setprop vendor.qseecom.modules_pending 0; then
         log_error "Failed to clear pending QSEECom module startup"
         exit 1
     fi
 fi
+# Stock starts KeyMint at on init, without a listener-property prerequisite.
+# Our modular kernel requires the checks above first. Queue KeyMint here,
+# before the listener wait and late userdata mount; retain listener gating
+# for the other clients. A queued start is not proof of HAL readiness.
+echo "CTWO security-start phase=early_keymint" > /dev/kmsg
+start_service vendor.keymint-qti || exit 1
 start_service vendor.qseecomd || exit 1
 
-# Give the stock listeners up to five seconds before starting TEE clients.
+# Give the stock listeners up to five seconds before starting remaining clients.
 attempts=0
 until listeners_ready; do
     if [ "$attempts" -ge 50 ]; then
@@ -104,4 +115,5 @@ until listeners_ready; do
     attempts=$((attempts + 1))
 done
 
+echo "CTWO89 startup listeners=aggregate_ready" > /dev/kmsg
 start_clients

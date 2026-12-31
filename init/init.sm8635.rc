@@ -78,7 +78,9 @@ on fs
     mount_all /vendor/etc/fstab.qcom --early
 
 on late-fs
+    write /dev/kmsg "CTWO security-start phase=userdata_late_mount_begin"
     mount_all /vendor/etc/fstab.qcom --late
+    write /dev/kmsg "CTWO security-start phase=userdata_late_mount_return"
 
 on post-fs-data
     mkdir /data/vendor/tombstones 0771 system system
@@ -173,6 +175,7 @@ service vendor.diag-router /vendor/bin/diag-router
 
 # Load system modules before vendor modules after logical partitions mount.
 on post-fs
+    write /dev/kmsg "CTWO security-start phase=post_fs"
     exec_start gki.modprobe
     start vendor.modprobe
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/qseecom-start.sh --wait-for-modules
@@ -190,6 +193,22 @@ on property:vendor.qseecom.modules_pending=1 && property:vendor.all.modules.read
 # Resume client startup if qseecomd finishes registering after the boot wait.
 on property:vendor.qseecom.start_deferred=1 && property:vendor.sys.listeners.registered=true
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/qseecom-start.sh --start-deferred-clients
+
+# These timestamp init's handling of running-state notifications, which may
+# wait behind exec actions; ro.boottime.<service> gives process start time.
+# Neither signal proves Binder/TA readiness.
+# No polling or authentication data is emitted by these transition markers.
+on property:init.svc.vendor.keymint-qti=running
+    write /dev/kmsg "CTWO security-start process=keymint state=running"
+
+on property:init.svc.vendor.qseecomd=running
+    write /dev/kmsg "CTWO security-start process=qseecomd state=running"
+
+on property:init.svc.vendor.qseecom-service=running
+    write /dev/kmsg "CTWO security-start process=qseecom_service state=running"
+
+on property:init.svc.vendor.gatekeeper_default=running
+    write /dev/kmsg "CTWO security-start process=gatekeeper state=running"
 
 service gki.modprobe /vendor/bin/sm8635-module-loader.sh gki
     class main
