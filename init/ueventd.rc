@@ -82,7 +82,6 @@ subsystem mem_buf_vm
 /dev/smdcntl8            0640   radio    radio
 /dev/qmc_dma             0660   radio    radio
 /dev/qmc_cma             0660   radio    radio
-/dev/mhi_*_pipe_4        0660   system   system
 /dev/uio0                0660   system   system
 /dev/system_health_monitor 0644 radio    system
 
