@@ -7,10 +7,22 @@ type hal_moto_panel_aidl_service, hal_service_type, protected_service, service_m
 init_daemon_domain(hal_moto_panel_default)
 hal_server_domain(hal_moto_panel_default, hal_moto_panel)
 binder_use(hal_moto_panel_default)
-hal_attribute_service(hal_moto_panel, hal_moto_panel_aidl_service)
+# Keep the standard HAL service constraints with an explicit platform_app
+# lookup exception: SystemUI shares that domain with other platform apps.
+allow hal_moto_panel_client hal_moto_panel_aidl_service:service_manager find;
+add_service(hal_moto_panel_server, hal_moto_panel_aidl_service)
+build_test_only(`
+  neverallow { domain -hal_moto_panel_client -hal_moto_panel_server
+               -platform_app -atrace -shell -system_app -traceur_app }
+      hal_moto_panel_aidl_service:service_manager find;
+')
 
 hal_client_domain(surfaceflinger, hal_moto_panel)
 hal_client_domain(hal_fingerprint_default, hal_moto_panel)
+# SystemUI currently runs in platform_app. Permit only lookup and calls to
+# this panel service; do not grant the full panel HAL client attribute.
+allow platform_app hal_moto_panel_aidl_service:service_manager find;
+binder_call(platform_app, hal_moto_panel_default)
 binder_call(hal_moto_panel_client, hal_moto_panel_server)
 # IDisplayPanel can call back through IVideoCallback.
 binder_call(hal_moto_panel_server, hal_moto_panel_client)
