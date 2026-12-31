@@ -378,6 +378,7 @@ system_ext/priv-app/ims/ims.apk
 vendor/app/IWlanService/IWlanService.apk
 vendor/app/CneApp/CneApp.apk
 vendor/lib64/libCneAppJni.so
+vendor/lib64/libWlanServiceJni.so
 
 # DPM vendor services and their platform-signed telephony client.
 system_ext/etc/permissions/com.qti.dpmframework.xml
