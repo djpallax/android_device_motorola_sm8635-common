@@ -7,3 +7,4 @@
 /vendor/bin/qseecom-start\.sh u:object_r:vendor_modinstall-sh_exec:s0
 /vendor/bin/hw/android\.hardware\.wifi-service_stock u:object_r:hal_wifi_default_exec:s0
 /vendor/bin/sm8635-module-loader\.sh    u:object_r:vendor_modinstall-sh_exec:s0
+/vendor/lib(64)?/libmpbase\.so    u:object_r:same_process_hal_file:s0
