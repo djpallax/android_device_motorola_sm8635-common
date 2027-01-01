@@ -31,6 +31,11 @@ def ims_system_ext_lib(lib: str, partition: str):
     return f'{lib}_system_ext' if partition == 'system_ext' else None
 
 
+def ctwo_bttpi_lib(lib: str, partition: str):
+    # CTWO already imports this namespace; avoid a reciprocal namespace import.
+    return f'//vendor/motorola/ctwo:{lib}' if partition == 'vendor' else None
+
+
 def fix_binder_trace_imports(path, *elf_options):
     names = {
         b'_ZN7android6binder12atrace_beginEmPKc': b'_ZN7android6binder2os11trace_beginEmPKc',
@@ -194,6 +199,7 @@ module = ExtractUtilsModule(
     namespace_imports=namespace_imports,
     lib_fixups={
         **lib_fixups,
+        'vendor.qti.hardware.bttpi-V3-ndk': ctwo_bttpi_lib,
         (
             'vendor.qti.diaghal@1.0',
             'vendor.qti.imsrtpservice@3.0',
