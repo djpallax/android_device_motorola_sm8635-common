@@ -1173,3 +1173,32 @@ vendor/lib64/libxtadapter.so|895bc8cd8cf7c19606a624ebe39901d249b0e6cf
 vendor/lib64/qcril_client.so|a81ea59522417587177c33c98fc9f12da347fdc0
 vendor/lib64/vendor.qti.gnss-V5-ndk.so|d3b03cce324d06b85a5c12a363400895675170c5
 vendor/lib64/vendor.qti.gnss-service.so|5a3e203531a4cff855da3782cbde24bf7470dad4
+
+# Stock Qualcomm QMS provider
+vendor/bin/qms|292d3d9ab164b445460d967017d1ccf514b39e80|37e03f5e5e9063783f7aa6d482712e9f5f01c681
+vendor/etc/init/qms.rc|74f340dce1462e36998a2ef90f9f35c17a8b6a23
+vendor/etc/seccomp_policy/qms.policy|31efc61f15d23584fe264ff31b0c087a64ba8143
+vendor/etc/vintf/manifest/qms-saidl.xml|e5d1606598f75dbcee4d15a247635b4c655ebf9c
+
+# Stock Qualcomm QMS QESDK dependencies
+vendor/bin/qesdk-manager|54b72229f7a75d3632133a343633c510416188c9
+vendor/bin/qesdk-secmanager|81c3aa3e21f5a754608bce728da36778e71e6e31
+vendor/etc/init/qesdk-manager.rc|51ff0da0b7d0f0d3a7a4db79c98b0686c3ab88ab
+vendor/etc/init/qesdk-secmanager.rc|a09609d0f24b82682add17cd911736d8dc79a10c
+vendor/etc/seccomp_policy/qesdk.policy|ea743c30cc8d78d7864f4bda33c58a1bf2203915
+vendor/etc/seccomp_policy/qesdksec.policy|1266e98ddc30a581ffd483a0ae47b5436b389aef
+vendor/etc/vintf/manifest/qesdk-manager.xml|652c633304b0281b045f07a9fa03153edddf05e3
+vendor/lib64/libqms.so|8f073d6f2d411e11c5ce8c3639d0f509315d9d21
+vendor/lib64/libqms_client.so|0cde02ada9882eef250b91c17f2357bbec880ad9|0a0f553d21d2330b904140f5343d91e45f481a8c
+vendor/lib64/libqesdk2_0.so|ab48d47b849a3b4270631699ac71d73284eba886
+vendor/lib64/libqesdk_manager.so|bc9705e556a7090dcfe5f856c88601406b62c09c
+vendor/lib64/libqti-qesdk-secure.so|ebe671af89dd12fc58c7d4755db95eaf688c3828
+vendor/lib64/libqesdoem_query_sys.so|1aa00e28e6dc4022d4a24e8c56de9e3ae0709bc4
+vendor/lib64/vendor.qti.qesdhal-impl.so|7ef36334cdea02b29753b9f1e5a9179dd5f17bf0
+vendor/lib64/vendor.qti.qesdhalaidl-V2-ndk.so|9e152f90dd0e756d7cc3747d54c373eac6bf7aac
+vendor/lib64/vendor.qti.qesdsys-V3-ndk.so|b7a1600a23cdb6e887a717a0c27664e116fc4d75
+vendor/lib64/vendor.qti.qesdsys-V4-ndk.so|7ac73e36799706a69a597d76d4257168453dcfb7
+vendor/lib64/vendor.qti.qesdhal@1.0.so|f4159358db286b8e75c0245470586fcae87b00bd
+vendor/lib64/vendor.qti.qesdhal@1.1.so|a4e7f230d11293f4fedcb53628fc6e07cf5752c5
+vendor/lib64/vendor.qti.qesdhal@1.2.so|dfadee09384556b44072823ca7450f84fb40c7cd
+vendor/lib64/vendor.qti.qesdhal@1.3.so|58fbce06a1dc35c831a01c4b30d1668684188928

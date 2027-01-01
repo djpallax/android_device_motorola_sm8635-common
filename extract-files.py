@@ -88,6 +88,29 @@ def fix_ctwo_cne(_ctx, _file, file_path, **_kwargs):
         raise ValueError('Unexpected output from ctwo CNE fixup')
 
 
+def fix_ctwo_qms_binder(_ctx, _file, file_path, **_kwargs):
+    path = Path(file_path)
+    hashes = {
+        'qms': (
+            'be254b7b4b5bbcbe9ec1bc0b4444fa4a9454d8ad00478ccff02d9b73d3c5492e',
+            '149f343f8ba8b22d9954822909c331b48a46bbb1af324e8079b1d07516f336c8',
+        ),
+        'libqms_client.so': (
+            'd33b4e1a81720b639e15596ca7928741cbb4b262964232a9bd9f36ec9a60e7ea',
+            'c4bae4aa595d3456ec1517d41172be658c3b133a8425fb04c4c6e232145546b2',
+        ),
+    }
+    before, after = hashes[path.name]
+    digest = sha256(path.read_bytes()).hexdigest()
+    if digest == after:
+        return
+    if digest != before:
+        raise ValueError(f'Unexpected {path.name}, check its ABI first')
+    fix_binder_trace_imports(path)
+    if sha256(path.read_bytes()).hexdigest() != after:
+        raise ValueError(f'Unexpected output from {path.name} binder fixup')
+
+
 def fix_ctwo_dpm(_ctx, _file, file_path, **_kwargs):
     path = Path(file_path)
     before = '95d2cf4403a667b89bc68c9d505460644920c32d9d8fac868d9de7e13b10741b'
@@ -231,6 +254,8 @@ module = ExtractUtilsModule(
             r'\g<1>_stock',
         ),
         'vendor/lib64/libcne.so': blob_fixup().call(fix_ctwo_cne),
+        ('vendor/bin/qms', 'vendor/lib64/libqms_client.so'):
+            blob_fixup().call(fix_ctwo_qms_binder),
         'vendor/lib64/vendor.libdpmframework.so': blob_fixup().call(fix_ctwo_dpm),
         'vendor/lib64/libgui_ctwo.so': blob_fixup().call(fix_ctwo_gui),
         # The stock bridge has vendor-only APIs and uses the Sensors V2 parcelables.
